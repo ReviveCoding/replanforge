@@ -6,3 +6,15 @@ __pycache__/
 .pytest_cache/
 *.partial
 /replanforge-evidence-*.tar.gz
+
+# Historical observations restored from the release archive.
+/records/*/results/**/*.csv
+/records/*/results/**/*.gz
+!/records/displaced/results/primary_crosscheck.csv
+/records/forward/data/anchors.json.gz
+/records/forward/tables/*.csv
+/records/learned/analysis/*.csv
+/records/learned/blocks/*.json.gz
+/records/learned/development/*.json.gz
+/records/learned/guard_control/*.json.gz
+/records/learned/oof.json.gz

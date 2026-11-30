@@ -10,12 +10,20 @@ A separate forward trial on 1,000 standard scenarios compared a capacity-aware p
 
 ## Reproduce the primary comparison
 
-Use Linux or WSL 2 with CPython 3.12.14. The solver uses SciPy's HiGHS interface. The schedules and input data are synthetic.
+Use Linux or WSL 2 with CPython 3.12.14. From a GitHub account with repository access, clone the project and enter its root. On WSL, keep the checkout in the Linux filesystem to preserve executable bits and fast local file access.
+
+```bash
+gh repo clone ReviveCoding/replanforge
+cd replanforge
+```
+
+The dependencies are pinned in `requirements.txt`. The solver uses SciPy's HiGHS interface. The schedules and input data are synthetic.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python src/integrity.py
 ./g7.sh runtime-check
 python reference/check_displaced.py
 python -m unittest discover -s tests -v
@@ -25,15 +33,15 @@ The comparison reads the 640 paired rows in `reference/displaced_jobs.csv`. It c
 
 ## Reproduce the six historical studies
 
-The v0.1.0 release includes `replanforge-evidence-v0.1.0.tar.gz`. It contains historical episode rows, paired outcomes, recorded solver decisions and event traces. The repository contains the source, design files, fitted parameters and expected statistics. From the repository root, download the archive and run the following commands in the activated environment.
+The v0.1.1 release includes `replanforge-evidence-v0.1.1.tar.gz`. It contains historical episode rows, paired outcomes, recorded solver decisions and event traces. The repository contains the source, design files, fitted parameters and expected statistics. From the repository root, download the archive and run the following commands in the activated environment. For an offline machine, transfer the same archive and pass its local path to the restore command.
 
 ```bash
-gh release download v0.1.0 --repo ReviveCoding/replanforge --pattern 'replanforge-evidence-*.tar.gz'
-python reference/restore_evidence.py replanforge-evidence-v0.1.0.tar.gz
+gh release download v0.1.1 --repo ReviveCoding/replanforge --pattern 'replanforge-evidence-*.tar.gz'
+python reference/restore_evidence.py replanforge-evidence-v0.1.1.tar.gz
 python reference/check_results.py records --verify
 ```
 
-The restore command checks the release SHA-256 before installing data. Repeated restores accept identical files and reject conflicts. The full check rebuilds historical summaries and compares the published point estimate and both interval endpoints for 39 contrasts. Research designs, cohort sizes, uncertainty calculations and negative findings are documented in [Historical studies](docs/historical-studies.md).
+The restore command checks the release SHA-256 before installing 5,053 files under `records/`. Repeated restores accept identical files and reject conflicts. Git ignores restored observations and continues to track the reference tables and fitted parameters. The full check rebuilds historical summaries and compares the published point estimate and both interval endpoints for 39 contrasts. Research designs, cohort sizes, uncertainty calculations and negative findings are documented in [Historical studies](docs/historical-studies.md).
 
 ## Worker dispatch and follow-up protocols
 
@@ -46,6 +54,6 @@ python -m campaign.prepare plan
 
 The reference assigns the last free operator to the runnable head with the earliest release. The candidate can instead serve a higher-priority head with a strictly earlier due date and no longer nominal processing time. Both policies retain workers during repair. The primary endpoint is paired loss through actual shipment, with weighted tardiness and a flow-time charge of 0.05 per unit of time.
 
-Checkpoint publication requires two writable roots on independently identified volumes. Create both directories, set `G7_RESULTS_ROOT` and `G7_MIRROR_ROOT`, then run `./g7.sh storage-check` and `./g7.sh restart-check`. The latter interrupts a fixed-response pair after the first write. A second process restores the mirror, and `python -m campaign.audit_receipts fixed` independently replays both arms. This rehearsal contributes zero observations to the registered trial. For a fresh measured campaign, install the historical evidence, confirm the timing host and run `python -m campaign.admitted registered`. Its continuation is `python -m campaign.admitted followups`.
+For checkpoint publication, set `G7_RESULTS_ROOT` and `G7_MIRROR_ROOT` to writable directories on independently identified filesystems. Two directories on the same filesystem fail the storage check. Run `./g7.sh storage-check` and `./g7.sh restart-check` after setting both paths. The latter interrupts a fixed-response pair after the first write. A second process restores the mirror, and `python -m campaign.audit_receipts fixed` independently replays both arms. This rehearsal contributes zero observations to the registered trial. For a fresh measured campaign, install the historical evidence, confirm the timing host and run `python -m campaign.admitted registered`. Its continuation is `python -m campaign.admitted followups`.
 
 The follow-up designs cover operator movement during repair, interactions with dispatch, candidate expansion and shipment scoring, intervention deferral, skill placement, and chronological field replay. The field analysis requires a separately provided operational ledger. See the [experiment design](design/G7_ReplanForge_Integrated_Experiment_Design_KO.md) and the [registered settings](design/campaign_20261128/campaign.json).

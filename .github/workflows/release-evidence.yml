@@ -37,5 +37,10 @@ jobs:
           asset="replanforge-evidence-$TAG.tar.gz"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP"
           python reference/restore_evidence.py "$RUNNER_TEMP/$asset"
+          changes="$(git status --porcelain --untracked-files=all -- records)"
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes" >&2
+            exit 1
+          fi
       - name: Recompute all six studies and 39 reported contrasts
         run: python reference/check_results.py records --verify
