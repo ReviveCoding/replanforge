@@ -1,0 +1,27 @@
+{
+  "lock_hashes": {
+    "base.py": "7114060cfa7305c72daec3dd496e08b7d4bdd47cf4a93e9c834b9e56f9cc379f",
+    "design/frequency.json": "7b0c4cdfebe203ae2f27bb8b6ceadd269f25d131ebc3ccfa2e6705d17df939a4",
+    "design/protocol.json": "fa5f500166ec251a44dfc192f6fab4eb36f8ba372703af6224a38e0cf87e8889",
+    "pilot.py": "596febc4dd28ba8465f884861b07654fed870a8564e0f2057cb813d498d138d5",
+    "prepare.py": "86e725cfdb2a313ec14e6e07470aa30286fb5fb6f5eede188ffe33126301f397"
+  },
+  "nominated": "capacity",
+  "pressure_weight": 4.0,
+  "selected_states": 48,
+  "selection_delta": {
+    "capacity": -0.2510457456213121,
+    "score": -0.18595217849674728,
+    "static": 0.0
+  },
+  "used_draw_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

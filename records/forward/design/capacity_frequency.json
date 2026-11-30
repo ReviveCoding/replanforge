@@ -1,0 +1,19 @@
+{
+  "both/exchange": {
+    "hold": 1,
+    "keep": 48,
+    "switch": 7
+  },
+  "both/insert": {
+    "keep": 73,
+    "switch": 1
+  },
+  "exchange/exchange": {
+    "hold": 2,
+    "keep": 111
+  },
+  "insert/insert": {
+    "hold": 10,
+    "keep": 144
+  }
+}

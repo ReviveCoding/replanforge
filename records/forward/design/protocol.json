@@ -1,0 +1,34 @@
+{
+  "budgets": "Fresh separate 32 per standard load, three policies fixed/adaptive/random. 7 pairs of calls with 130ms combined internal solve time limit each. On first call adaptive uses 95ms if waiting>=7 and >=2 machines up, otherwise 35ms. Second gets remainder. Random chooses short/long each pair via fixed hash. Report actual time separately. Chosen routing policy if primary passes, else static.",
+  "extensions": "Fresh separate 24 per standard load, matched static and nominated policy. Nested synthetic processing variation, quality rework and input batch releases, then finite labor/material stock/input buffers, using same original orders per combination. Evaluate 42s and clearance in original customer order units. Independent of trial seeds.",
+  "pilot": "One archival simple-path state per tape. Blind to costs. 6 moderate, 18 transition, 24 heavy. Rotate family to balance when feasible. 16 independent futures per state, 0..7 selection, 8..15 internal check. One action then incumbent replans with identical 75ms return schedule in all arms. Primary 42s total loss; clearance and priority metrics secondary. Reversing eight-draw folds and a two-stratum information signal are diagnostics.",
+  "primary": "Nominated minus incumbent static mean 42s loss, equal weights over three loads, paired stratified percentile bootstrap 95% with 10000 replicates. Improvement requires upper bound below 0. Hold capacity and job-class/tail outcomes descriptive without prespecified noninferiority margins. One primary only.",
+  "secondary": "Clearance total loss; clear w1 tardiness per w1 admission as unweighted mean of stratum-specific ratios of sums; w2 loss; w4 absolute 95% upper expected shortfall from entire equal-load mixture with fractional quantile mass. Moves and actual solver/compute CPU, validation and total wall times measured. Independent stress results by design.",
+  "seeds": "Budget 760001 + 1000*load_index + offset. Extensions 770001 + 1000*load_index + offset. Arm and tape order randomized deterministically, one active solver at once.",
+  "selection": "On selection futures only, standardize three loads equally. If the prespecified 7-subset capacity policy beats both static and score on average 42s loss, nominate capacity. Otherwise nominate incumbent-score deferral. Either nomination tested against static on fresh tapes; all four distinct arms measured.",
+  "standard": {
+    "heavy": [
+      730001,
+      500
+    ],
+    "moderate": [
+      710001,
+      100
+    ],
+    "transition": [
+      720001,
+      400
+    ]
+  },
+  "stress": {
+    "repair": [
+      750001,
+      64
+    ],
+    "urgent": [
+      740001,
+      64
+    ]
+  },
+  "upstream_sha256": "0b5c3d4945a7684c75f320a7221f8c5e2697642b20dc2f0cebc1a8db35409cdf"
+}

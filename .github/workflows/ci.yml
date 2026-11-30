@@ -1,0 +1,46 @@
+name: Research verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12.14"
+          cache: pip
+      - name: Install reference dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify release inputs and planning
+        run: |
+          python src/integrity.py
+          ./g7.sh runtime-check
+          ./g7.sh check
+          python -m campaign.prepare plan > "$RUNNER_TEMP/plan.json"
+      - name: Run regression suite
+        run: python -m unittest discover -s tests -v
+      - name: Reconstruct the 640-scenario result
+        run: python reference/check_displaced.py
+      - name: Verify interrupted publication and replay
+        run: |
+          export G7_RESULTS_ROOT="$RUNNER_TEMP/replanforge-results"
+          export G7_MIRROR_ROOT="/dev/shm/replanforge-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$G7_RESULTS_ROOT" "$G7_MIRROR_ROOT"
+          ./g7.sh storage-check
+          ./g7.sh restart-check
+          python -m campaign.audit_receipts fixed

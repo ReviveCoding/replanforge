@@ -1,0 +1,16 @@
+{
+  "additional_policies": 1,
+  "fresh_tapes": 704,
+  "exact_archived_full_path_replays": 704,
+  "extra_cached_solves": 51,
+  "independent_scenarios_including_main": 704,
+  "main_plus_extension_full_policy_records": 11088,
+  "comparative_rate_source": "development grouped OOF only",
+  "scope": "exploratory common-clock extension",
+  "source_sha256": {
+    "guard_control.py": "4f92ef214b9532da039145527c7214f0638e25e51a3c59a6e704829ec73269da",
+    "guard_mechanism_stats.py": "bea1cef32edac1eb19267f40921c25f89dbf0624b5f21d3dc8da0b7767c4949e",
+    "guard_control_frequencies.json": "2dabe25c98864e417486023ffdf99b974c9e728eb630fda06c341ab1afffa02b"
+  },
+  "mismatches": 0
+}

@@ -1,0 +1,13 @@
+{
+  "levels": [
+    "quality_only",
+    "batch_only",
+    "no_labor",
+    "no_material",
+    "no_buffer"
+  ],
+  "per_load": 8,
+  "policy": "static",
+  "source_hash": "e915eca49ac72092a581b788f09d62af94149bc2ceeab0c409433cfc35f94aa1",
+  "subset": "first eight E4 seeds per load"
+}

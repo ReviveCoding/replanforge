@@ -1,0 +1,99 @@
+{
+  "capacity_same_state": {
+    "by_load": {
+      "heavy": {
+        "changed": 28,
+        "offered": 731
+      },
+      "moderate": {
+        "changed": 1,
+        "offered": 6
+      },
+      "transition": {
+        "changed": 21,
+        "offered": 297
+      }
+    },
+    "changed_tapes": 50,
+    "counts": {
+      "all_zero": 582,
+      "calls": 14000,
+      "hold": 26,
+      "offered": 1034,
+      "switch": 24
+    }
+  },
+  "forward": {
+    "aa_B_minus_A_95": [
+      5.251638039795261,
+      -1.6100133214102315,
+      12.439905769355171
+    ],
+    "aa_chronological_second_minus_first_95": [
+      -8.329965859438625,
+      -15.512812414690828,
+      -1.8879531879399367
+    ],
+    "aa_mean_abs_p90_abs_equal": [
+      12.995812217030057,
+      43.670810354549424,
+      17
+    ],
+    "labor_2_to_3_clearance": {
+      "better_at_42": 24,
+      "better_at_clearance": 23,
+      "n": 24,
+      "three_workers": 1146.0775651949343,
+      "two_workers": 1633.5319128950225
+    },
+    "moderate_no_opportunity_in_either_path": {
+      "n": 94,
+      "share_of_observed_aggregate_decrease": 0.8935629082920293
+    },
+    "order_balanced_primary_95": [
+      0.41094222959448573,
+      -1.133353645350357,
+      1.9650301738124254
+    ],
+    "primary_42s_delta_95": [
+      0.4190133316520777,
+      -1.1729708759621538,
+      1.9497704756483518
+    ],
+    "standard_equal_load_means": {
+      "capacity": 429.52534823919825,
+      "static": 429.10633490754617
+    }
+  },
+  "historical": {
+    "adaptive": {
+      "adaptive": 433.2680930634521,
+      "fixed_affected": 422.4763724179792
+    },
+    "displaced": {
+      "combined": 441.29075801114516,
+      "simple": 447.80466657707547
+    },
+    "hindsight_per_eligible_state": {
+      "additional_hold": 8.060202418802309,
+      "states": 368,
+      "type_ranking": 3.2367617181109134
+    },
+    "learned": {
+      "insert": 409.7335046143634,
+      "learned": 407.1487776765017,
+      "learned_both": 410.188913788307,
+      "static": 407.19415048641235
+    },
+    "pair": {
+      "fixed": 480.6145996760684,
+      "fixed_forecast": 464.71027013469734,
+      "fixed_pair": 471.96922948563247
+    },
+    "scope": {
+      "affected": 482.4973928475308,
+      "full": 477.41473690394696,
+      "minimal": 521.3509706965202
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source": {
+    "design.json": "48ea5959351726447edc6238ec261da21d753f2b0cc08e6314203990de38a2a1",
+    "policies.py": "73d1609c8f00ba10fe6fd2a8dbf3bd9a4fe7e63853dca6f1b2f4868d018867af",
+    "run.py": "67cee9197c5dab9c8131ca827deb3af78dac060e111a771e3cb2fe3d5441ab34",
+    "baseline/adaptive_protocol.json": "a6650e5b74bc1c7357ea39b02b9a513c45e0478e80f7491ddda4fe8e8cd4d04c",
+    "baseline/audit.py": "f7835f017ea8ee3dcec698f8acbfce0ec9cd7e1265ad0d267d28a7211e76fc35",
+    "baseline/experiment.py": "23009c41d3ccfa7d10a94cc7a9580530e2e177380a24ce46a5a32e696b3eb2be",
+    "baseline/optimizer.py": "6b6b7c9f6ec2a56dfcfbd1b8c476c5d4be5a562d9380a453e98e90a47cac4568",
+    "baseline/plant.py": "b784123fefa6b7ea430283122b4a68d7553b47aa4d6bbcae262e58e61c288e54",
+    "baseline/protocol.json": "06c4ed41b1b7cf5da609f70e8514aee43f515d51a09517c8104cf326f7a650d5",
+    "baseline/requirements.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3",
+    "baseline/results/frozen_tree.json": "7220736e33434b5be0b19700aa90b1dd982a80bfde4eebae14423e9ddaeff109",
+    "baseline/window_experiment.py": "ddbda472dd9e89ffbeb9a3ea65e3e2b94baa632c14072f6dd8a2ac147f196932"
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "highs": "1.8.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+}

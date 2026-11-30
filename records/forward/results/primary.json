@@ -1,0 +1,10 @@
+{
+  "arm": "capacity",
+  "arm_mean": 429.52534823919825,
+  "baseline": 429.10633490754617,
+  "bootstrap_draws": 10000,
+  "comparator": "static",
+  "estimate": 0.4190133316521146,
+  "lower": -1.172970875962162,
+  "upper": 1.9497704756483896
+}

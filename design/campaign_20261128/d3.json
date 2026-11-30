@@ -1,0 +1,7 @@
+{
+  "mobility_rule": "elapsed",
+  "confirm_contrasts": [
+    "interaction",
+    "due_time_move-static_retain"
+  ]
+}

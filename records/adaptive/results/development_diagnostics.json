@@ -1,0 +1,59 @@
+{
+  "fold_trees": [
+    "min_queue_slack_s <= -10.382128 ? (available_machines <= 2 ? (full) : (affected)) : (affected_fraction <= 0.52941176 ? (minimal) : (full))",
+    "waiting_jobs <= 12 ? (min_queue_slack_s <= -9.7800895 ? (affected) : (full)) : (min_queue_slack_s <= -28.643979 ? (affected) : (full))",
+    "min_queue_slack_s <= -9.6274252 ? (available_machines <= 2 ? (full) : (affected)) : (min_queue_slack_s <= -3.2220466 ? (full) : (minimal))",
+    "available_machines <= 2 ? (affected_fraction <= 0.8 ? (minimal) : (full)) : (waiting_jobs <= 8 ? (full) : (affected))",
+    "min_queue_slack_s <= -3.085917 ? (waiting_jobs <= 8 ? (full) : (affected)) : (affected_fraction <= 0.5 ? (affected) : (full))"
+  ],
+  "scores": {
+    "in_sample_loss": {
+      "weighted_paired_difference": -0.5673493531903372,
+      "weighted_window_loss": 190.29407201235946,
+      "states": 320,
+      "improved": 21,
+      "tied": 279,
+      "worse": 20
+    },
+    "held_out_loss": {
+      "weighted_paired_difference": 0.64798688686614,
+      "weighted_window_loss": 191.5094082524159,
+      "states": 320,
+      "improved": 18,
+      "tied": 278,
+      "worse": 24
+    },
+    "affected_loss": {
+      "weighted_paired_difference": 0.0,
+      "weighted_window_loss": 190.8614213655498,
+      "states": 320,
+      "improved": 0,
+      "tied": 320,
+      "worse": 0
+    },
+    "minimal_loss": {
+      "weighted_paired_difference": 2.3749441561286515,
+      "weighted_window_loss": 193.23636552167844,
+      "states": 320,
+      "improved": 33,
+      "tied": 221,
+      "worse": 66
+    },
+    "full_loss": {
+      "weighted_paired_difference": 0.5963459561665679,
+      "weighted_window_loss": 191.45776732171637,
+      "states": 320,
+      "improved": 34,
+      "tied": 246,
+      "worse": 40
+    },
+    "hindsight_min_window_loss": {
+      "weighted_paired_difference": -2.202160354656628,
+      "weighted_window_loss": 188.6592610108932,
+      "states": 320,
+      "improved": 51,
+      "tied": 269,
+      "worse": 0
+    }
+  }
+}

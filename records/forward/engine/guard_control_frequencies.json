@@ -1,0 +1,35 @@
+{
+  "insert/insert": {
+    "additional": 7,
+    "hold": 20,
+    "insert": 1
+  },
+  "insert/none": {
+    "hold": 108,
+    "insert": 18
+  },
+  "exchange/insert/none": {
+    "exchange": 24,
+    "hold": 52,
+    "insert": 8
+  },
+  "exchange/none": {
+    "hold": 70,
+    "exchange": 23
+  },
+  "exchange/insert/insert": {
+    "hold": 31,
+    "exchange": 6,
+    "additional": 4,
+    "insert": 1
+  },
+  "exchange/exchange": {
+    "exchange": 7,
+    "hold": 12,
+    "additional": 1
+  },
+  "exchange/insert/exchange": {
+    "hold": 3,
+    "exchange": 1
+  }
+}

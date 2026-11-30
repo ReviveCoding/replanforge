@@ -1,0 +1,12 @@
+{
+  "immutable_source_hashes": 29,
+  "development_candidate_replays": 621,
+  "fresh_candidate_replays": 818,
+  "raw_unique_tapes": 704,
+  "counted_condition_policy_rows": 10560,
+  "physical_paths_replayed": 10384,
+  "checked_primary_estimates": 4,
+  "independent_bootstrap_replicates": 5000,
+  "primary_bootstrap_replicates": 20000,
+  "discrepancies": 0
+}

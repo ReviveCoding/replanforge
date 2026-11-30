@@ -1,0 +1,5 @@
+{
+  "external_budget_s": 0.01,
+  "score_mode": "packing_rework",
+  "rework_probability": 0.12
+}

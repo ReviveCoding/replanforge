@@ -1,0 +1,40 @@
+table,select,estimate_column,estimate,lower_column,lower,upper_column,upper
+scope/results/paired_contrasts.csv,"{""alternative"": ""affected"", ""baseline"": ""minimal"", ""load"": ""both"", ""split"": ""evaluation"", ""timing"": ""measured""}",reduction_pct,7.45,pct_low,3.53,pct_high,11.23
+scope/results/paired_contrasts.csv,"{""alternative"": ""full"", ""baseline"": ""minimal"", ""load"": ""both"", ""split"": ""evaluation"", ""timing"": ""measured""}",reduction_pct,8.43,pct_low,4.78,pct_high,12.29
+scope/results/paired_contrasts.csv,"{""alternative"": ""full"", ""baseline"": ""affected"", ""load"": ""both"", ""split"": ""evaluation"", ""timing"": ""measured""}",delta,-5.08,delta_low,-25.89,delta_high,12.44
+adaptive/results/paired_metrics.csv,"{""alternative"": ""adaptive"", ""load"": ""both"", ""metric"": ""operation_loss""}",delta,10.79,delta_low,4.41,delta_high,17.63
+pair/results/paired.csv,"{""arm"": ""fixed_pair"", ""load"": ""both"", ""metric"": ""operation_loss"", ""reference"": ""fixed""}",delta,-8.65,lo99,-16.69,hi99,-0.50
+pair/results/paired.csv,"{""arm"": ""fixed_forecast"", ""load"": ""both"", ""metric"": ""operation_loss"", ""reference"": ""fixed_pair""}",delta,-7.26,lo99,-15.12,hi99,0.08
+displaced/results/policy_effects.csv,"{""arm"": ""insert"", ""load"": ""both"", ""metric"": ""operation_loss"", ""reference"": ""simple""}",delta,-4.24,lo_family,-8.40,hi_family,-0.28
+displaced/results/policy_effects.csv,"{""arm"": ""insert"", ""load"": ""both"", ""metric"": ""lower_loss"", ""reference"": ""simple""}",delta,-2.99,lo_family,-5.61,hi_family,-0.36
+displaced/results/policy_effects.csv,"{""arm"": ""exchange"", ""load"": ""both"", ""metric"": ""operation_loss"", ""reference"": ""simple""}",delta,-3.58,lo_family,-7.57,hi_family,0.33
+displaced/results/policy_effects.csv,"{""arm"": ""exchange"", ""load"": ""both"", ""metric"": ""lower_loss"", ""reference"": ""simple""}",delta,-0.88,lo_family,-3.33,hi_family,1.50
+displaced/results/policy_effects.csv,"{""arm"": ""combined"", ""load"": ""both"", ""metric"": ""operation_loss"", ""reference"": ""simple""}",delta,-6.51,lo_family,-10.66,hi_family,-2.42
+displaced/results/policy_effects.csv,"{""arm"": ""combined"", ""load"": ""both"", ""metric"": ""lower_loss"", ""reference"": ""simple""}",delta,-3.32,lo_family,-5.90,hi_family,-0.74
+learned/analysis/primary.csv,"{""arm"": ""learned"", ""clock"": ""common"", ""comparator"": ""static"", ""group"": ""standard"", ""metric"": ""operation_loss""}",delta,-0.045,family_lo,-1.55,family_hi,1.43
+learned/analysis/primary.csv,"{""arm"": ""learned"", ""clock"": ""common"", ""comparator"": ""insert"", ""group"": ""standard"", ""metric"": ""operation_loss""}",delta,-2.58,family_lo,-4.91,family_hi,-0.30
+learned/analysis/primary.csv,"{""arm"": ""learned_both"", ""clock"": ""common"", ""comparator"": ""learned"", ""group"": ""standard"", ""metric"": ""w1_s_per_job""}",delta,-0.049,family_lo,-0.101,family_hi,0.001
+learned/analysis/primary.csv,"{""arm"": ""learned_both"", ""clock"": ""common"", ""comparator"": ""learned"", ""group"": ""standard"", ""metric"": ""severe24_pct""}",delta,-4.69,family_lo,-7.12,family_hi,-2.60
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""standard"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,0.42,lower,-1.17,upper,1.95
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""moderate"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,-1.25,lower,-2.51,upper,-0.13
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""transition"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,2.26,lower,-0.21,upper,4.86
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""heavy"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,0.25,lower,-3.41,upper,3.86
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""urgent"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,3.09,lower,-6.48,upper,12.05
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""repair"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,3.02,lower,-12.88,upper,18.36
+forward/tables/measured_contrasts.csv,"{""arm"": ""score"", ""group"": ""standard"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,0.41,lower,-1.10,upper,1.91
+forward/tables/measured_contrasts.csv,"{""arm"": ""random"", ""group"": ""standard"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,0.94,lower,-0.76,upper,2.63
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""standard"", ""metric"": ""clear_loss"", ""reference"": ""static""}",estimate,0.63,lower,-1.47,upper,2.72
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""standard"", ""metric"": ""w1_per_job"", ""reference"": ""static""}",estimate,-0.022,lower,-0.052,upper,0.006
+forward/tables/measured_contrasts.csv,"{""arm"": ""capacity"", ""group"": ""standard"", ""metric"": ""w4_es95"", ""reference"": ""static""}",estimate,8.16,lower,-5.55,upper,22.85
+forward/tables/budget_contrasts.csv,"{""arm"": ""adaptive"", ""group"": ""standard"", ""metric"": ""operation_loss"", ""reference"": ""fixed""}",estimate,1.22,lower,-4.83,upper,7.55
+forward/tables/budget_contrasts.csv,"{""arm"": ""adaptive"", ""group"": ""standard"", ""metric"": ""clear_loss"", ""reference"": ""fixed""}",estimate,4.54,lower,-3.55,upper,12.87
+forward/tables/budget_contrasts.csv,"{""arm"": ""adaptive"", ""group"": ""standard"", ""metric"": ""w1_per_job"", ""reference"": ""fixed""}",estimate,0.165,lower,0.009,upper,0.346
+forward/tables/shop_policy_contrasts.csv,"{""arm"": ""capacity"", ""level"": ""base"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,-5.32,lower,-11.90,upper,0.11
+forward/tables/shop_policy_contrasts.csv,"{""arm"": ""capacity"", ""level"": ""duration"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,-1.09,lower,-7.10,upper,5.29
+forward/tables/shop_policy_contrasts.csv,"{""arm"": ""capacity"", ""level"": ""quality_batch"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,2.07,lower,-4.99,upper,9.58
+forward/tables/shop_policy_contrasts.csv,"{""arm"": ""capacity"", ""level"": ""resources"", ""metric"": ""operation_loss"", ""reference"": ""static""}",estimate,-2.52,lower,-12.29,upper,6.78
+forward/tables/shop_environment_contrasts.csv,"{""design"": ""ablation"", ""metric"": ""clear_loss"", ""reference"": ""duration"", ""variant"": ""quality_only""}",estimate,109.78,lower,69.45,upper,149.64
+forward/tables/shop_environment_contrasts.csv,"{""design"": ""ablation"", ""metric"": ""clear_loss"", ""reference"": ""duration"", ""variant"": ""batch_only""}",estimate,109.83,lower,85.02,upper,133.68
+forward/tables/shop_environment_contrasts.csv,"{""design"": ""ablation"", ""metric"": ""clear_loss"", ""reference"": ""resources"", ""variant"": ""no_labor""}",estimate,-487.45,lower,-582.80,upper,-396.81
+forward/tables/shop_environment_contrasts.csv,"{""design"": ""ablation"", ""metric"": ""clear_loss"", ""reference"": ""resources"", ""variant"": ""no_material""}",estimate,-45.40,lower,-86.38,upper,-6.75
+forward/tables/shop_environment_contrasts.csv,"{""design"": ""ablation"", ""metric"": ""clear_loss"", ""reference"": ""resources"", ""variant"": ""no_buffer""}",estimate,-2.87,lower,-75.27,upper,70.40

@@ -1,0 +1,52 @@
+{
+  "study": "G7 independent prospective recourse and class protection, v1",
+  "development": "Use only historical simple-policy states 10101..10420; reconstruct 1-step interventions, then run simple with replanning to 42 on its measured return schedule; no fresh data in fitting. Group folds by numeric seed.",
+  "seed_sets": {
+    "moderate": [
+      50001,
+      192,
+      48
+    ],
+    "transition": [
+      52001,
+      192,
+      48
+    ],
+    "heavy": [
+      54001,
+      192,
+      48
+    ],
+    "urgent": [
+      56001,
+      64,
+      16
+    ],
+    "repair": [
+      58001,
+      64,
+      16
+    ]
+  },
+  "cohort": "Each value is [first independent seed, number of paired shared-clock tapes, number with additional independently measured full paths starting at first seed]. Standard three loads pooled at fixed equal weights. Each stress design is separate.",
+  "arms": [
+    "simple",
+    "insert",
+    "static",
+    "static_w1",
+    "static_w4",
+    "static_both",
+    "learned",
+    "learned_w1",
+    "learned_w4",
+    "learned_both",
+    "random",
+    "rank_only"
+  ],
+  "models": "alpha 30 Ridge on observed 42s losses, residualized against projected total, focal and other w1 separately. 5-fold groups by development seed. W1 guard on focal+peer<=0 and peer<=max(0,80th percentile OOF peer). W4 guard on P(delta>=24) and estimated P*(24+conditional excess) separately not exceeding their OOF 80th percentiles. Learned ranks by total and keeps simple if minimum >=0. Candidates added for w1 only. Rank_only disables deferral. Random uses OOF learned act rate by family availability and conditional insert mix, hashed by fresh tape/call.",
+  "clock": "All arms compared at identical physical return schedules on every tape; independently measured simple uses wall time on each tape. Measured subset runs each additional policy with its real elapsed solver+chooser charged, original 65 ms single-thread per-call solver. Validator measured separately, atomic per original. Shuffle tape order and measured arm order independently. No early stopping.",
+  "primary": "Common clock standard 3 equal-weight strata. Four predeclared paired primary tests: learned vs static on operation loss; learned vs insert on operation loss; learned_both vs learned on completed-clearance w1 tardiness seconds per admitted w1 job (stratum ratio of sums); learned_both vs learned on difference in incidence of class-4 loss >=24 relative to simple (same tape). Bonferroni simultaneous 98.75% intervals on four with 20,000 stratified episode bootstrap draws, seed 440018. Zero effect threshold. Tail 5% exact fractional empirical expected shortfall of paired harm vs simple, difference learned_both vs learned and additional safety metrics descriptive. No noninferiority margin specified. Report common/real clocks and stress independently. Positive loss delta is worse.",
+  "secondary": "All 2x2x2 combinations, total, class1, class2, class4, total/lower clearance, class-specific per-job true clearance lateness, elapsed wall-time, action mix, upper and lower class4 tails; separate safety and subgroup reports. Random exact matching on identical simple decision states in all independent tapes, repeated stratified reassignment of exact hold/insert/exchange counts by load and offered family. Labels from one change then return to simple; no look-ahead. Matched diagnostic is opportunity weighted and separate from full policies.",
+  "resource": "One active solver throughout. No deployment, no GPU.",
+  "development_zip_sha256": "83ceb979d43de9657458127e809966e59782e1a5b010784c442f50247d9ec3de"
+}

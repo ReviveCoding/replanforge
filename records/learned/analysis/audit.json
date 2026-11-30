@@ -1,0 +1,14 @@
+{
+  "measured_replays": 2640,
+  "physical_events": 2696013,
+  "calls": 145376,
+  "jobs": 539772,
+  "additional_common_replays": 7744,
+  "single_change_replays": 818,
+  "distinct_tapes": 704,
+  "all_common_policy_paths": 8448,
+  "all_subset_measured_paths": 2112,
+  "state_opportunities": 532,
+  "candidate_outcomes": 818,
+  "mismatches": 0
+}

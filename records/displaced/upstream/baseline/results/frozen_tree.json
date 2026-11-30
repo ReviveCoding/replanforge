@@ -1,0 +1,39 @@
+{
+  "tree": {
+    "feature": 1,
+    "threshold": 2.0,
+    "left": {
+      "feature": 2,
+      "threshold": 0.8,
+      "left": {
+        "action": "minimal",
+        "development_states": 64
+      },
+      "right": {
+        "action": "full",
+        "development_states": 65
+      }
+    },
+    "right": {
+      "feature": 3,
+      "threshold": -9.780089538381251,
+      "left": {
+        "action": "affected",
+        "development_states": 64
+      },
+      "right": {
+        "action": "full",
+        "development_states": 127
+      }
+    }
+  },
+  "expression": "available_machines <= 2 ? (affected_fraction <= 0.8 ? (minimal) : (full)) : (min_queue_slack_s <= -9.7800895 ? (affected) : (full))",
+  "input_features": [
+    "waiting_jobs",
+    "available_machines",
+    "affected_fraction",
+    "min_queue_slack_s"
+  ],
+  "training_sha256": "d89f1e9f355736627d1cf728060e5af326fcec95ea39acde246c4a12421cb1a8",
+  "protocol_sha256": "a6650e5b74bc1c7357ea39b02b9a513c45e0478e80f7491ddda4fe8e8cd4d04c"
+}

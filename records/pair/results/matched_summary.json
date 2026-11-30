@@ -1,0 +1,53 @@
+{
+  "fallback": {
+    "n": 184,
+    "improved": 118,
+    "tied": 56,
+    "worse": 10,
+    "mean_gain": 9.57985175388806,
+    "tree_leaf": {
+      "full": 102,
+      "affected": 60,
+      "minimal": 22
+    },
+    "scenario_count": 63
+  },
+  "veto": {
+    "n": 14,
+    "improved": 5,
+    "tied": 9,
+    "worse": 0,
+    "mean_gain": 4.108600546211002,
+    "tree_leaf": {
+      "full": 9,
+      "minimal": 2,
+      "affected": 3
+    },
+    "scenario_count": 12
+  },
+  "keep": {
+    "n": 170,
+    "improved": 113,
+    "tied": 47,
+    "worse": 10,
+    "mean_gain": 10.03042538275558,
+    "tree_leaf": {
+      "full": 93,
+      "affected": 57,
+      "minimal": 20
+    },
+    "scenario_count": 62
+  },
+  "alternative_to_incumbent": {
+    "n": 17,
+    "improved": 13,
+    "tied": 0,
+    "worse": 4,
+    "mean_gain": 28.352556444721728,
+    "tree_leaf": {
+      "full": 11,
+      "affected": 6
+    },
+    "scenario_count": 15
+  }
+}

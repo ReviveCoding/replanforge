@@ -1,0 +1,7 @@
+{
+  "base.py": "7114060cfa7305c72daec3dd496e08b7d4bdd47cf4a93e9c834b9e56f9cc379f",
+  "design/nomination.json": "a476318320aff6a09ccec3ec0caac8903d76f8f7bd52a38ac7f5246477304555",
+  "design/protocol.json": "fa5f500166ec251a44dfc192f6fab4eb36f8ba372703af6224a38e0cf87e8889",
+  "design/shop_protocol.json": "e226c59a47f8d607df37a056065ad1fa67ee1f736075daa69ffeb7a76fa975a7",
+  "shop.py": "e915eca49ac72092a581b788f09d62af94149bc2ceeab0c409433cfc35f94aa1"
+}

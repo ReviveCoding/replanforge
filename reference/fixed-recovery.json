@@ -1,0 +1,14 @@
+{
+  "due_time": {
+    "calendar_sha256": "4990087fe07577aa0ce088820b791e7df5e52e626166d785d852b5f5e71c2a62",
+    "clear_sha256": "22585172dabceed04aff81065f3f6a5dc064da970f0101efde6fb9702b71f8b0",
+    "events": 701,
+    "events_at42": 391
+  },
+  "static": {
+    "calendar_sha256": "4990087fe07577aa0ce088820b791e7df5e52e626166d785d852b5f5e71c2a62",
+    "clear_sha256": "22585172dabceed04aff81065f3f6a5dc064da970f0101efde6fb9702b71f8b0",
+    "events": 701,
+    "events_at42": 391
+  }
+}

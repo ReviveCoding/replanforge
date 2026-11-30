@@ -1,0 +1,14 @@
+{
+  "purpose": "Secondary measurement noise control before examining primary results. Two independent executions of the identical static policy in randomized within-tape order.",
+  "seeds": [
+    790001,
+    791001,
+    792001
+  ],
+  "per_standard_load": 16,
+  "n": 48,
+  "machine": "Same single optimizer; charge its measured duration independently.",
+  "estimands": "Signed B minus A, mean absolute difference, median absolute difference, p90. Descriptive; do not subtract from primary estimate.",
+  "source_hash": "a9b5061ea21b8d4d5f6021661be51a0fa56cc8b45f03a73ee2893f4387535eca",
+  "utc": "2026-11-26T16:38:01.116236+00:00"
+}

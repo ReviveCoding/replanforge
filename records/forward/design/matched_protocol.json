@@ -1,0 +1,17 @@
+{
+  "reason": "The pilot nominated capacity. The four-arm study already frozen uses a random control calibrated to score deferral. Added a separately randomized, secondary paired study before examining any fresh trial outcomes.",
+  "cohorts": {
+    "moderate": 32,
+    "transition": 64,
+    "heavy": 96
+  },
+  "first_seeds": [
+    780001,
+    781001,
+    782001
+  ],
+  "historical_calibration": "397 earlier candidate states only. Group by representative availability plus incumbent family. Match counts of keep / hold / switch.",
+  "estimand": "Equally weighted standard load means, difference capacity minus matched random; 5000 paired stratified bootstrap draws. No promotion decision or multiple-testing claim based on this secondary study.",
+  "frozen_source": "cb2455aa5b68947acac297eef668fde92ab3d62b1b404259fecb5c4f9f411747",
+  "frozen_utc": "2026-11-26T16:31:28.018311+00:00"
+}

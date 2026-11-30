@@ -1,0 +1,36 @@
+{
+  "states": 184,
+  "with_legal": 125,
+  "selected": 76,
+  "selected_scenarios": 51,
+  "delta_total": {
+    "mean": -4.752592917267557,
+    "improved": 38,
+    "tied": 19,
+    "worse": 19,
+    "conditional_ci95": [
+      -10.440743855790517,
+      0.570221102320199
+    ]
+  },
+  "delta_lower": {
+    "mean": -4.679050218593037,
+    "improved": 36,
+    "tied": 19,
+    "worse": 21,
+    "conditional_ci95": [
+      -8.125777360429657,
+      -1.1977377253357266
+    ]
+  },
+  "delta_high": {
+    "mean": -0.07354269867451002,
+    "improved": 19,
+    "tied": 33,
+    "worse": 24,
+    "conditional_ci95": [
+      -7.18742237424128,
+      5.5469348166831365
+    ]
+  }
+}

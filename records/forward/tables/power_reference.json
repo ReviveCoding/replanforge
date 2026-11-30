@@ -1,0 +1,17 @@
+{
+  "source": "G7_Replan_Policy_Evidence.zip/analysis/episodes.csv",
+  "historical_contrast": "learned minus static, independently measured subset",
+  "standard_deviations": {
+    "moderate": 3.8222007926785118,
+    "transition": 37.50887081239948,
+    "heavy": 55.087698983574434
+  },
+  "proposed_stratum_counts": [
+    100,
+    400,
+    500
+  ],
+  "projected_SE": 1.03990864030658,
+  "approximate_80_percent_two_sided_MDE": 2.9133926664341243,
+  "interpretation": "Planning benchmark for the new trial; the candidate contrasts differ."
+}

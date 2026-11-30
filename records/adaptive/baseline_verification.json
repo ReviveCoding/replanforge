@@ -1,0 +1,35 @@
+{
+  "archive_name": "G7_Reference_DES_Evidence.zip",
+  "archive_sha256": "40934ce5f068cb4158eb98add189ab0e2bf884c21f134337f864bde6185444bd",
+  "prior_files": {
+    "protocol.json": "06c4ed41b1b7cf5da609f70e8514aee43f515d51a09517c8104cf326f7a650d5",
+    "experiment.py": "b17a0234eae66efeec3eeda4b1e539cabfc27c19b89a897febc24abdacbe52b0",
+    "optimizer.py": "94c138d03c0fae0c2539270330828b196e65411cffe55d1b95c83aef6bcf979f",
+    "plant.py": "b784123fefa6b7ea430283122b4a68d7553b47aa4d6bbcae262e58e61c288e54",
+    "audit.py": "67f9abb699b8a03d1ac8b992e667f991f854bcf73133904d2f14e28553d9072e",
+    "results/episodes.csv": "1182fe06d3d2729ad03e72d3f9341875fa75fd1343855fe3618b688d906be5c7",
+    "results/paired_contrasts.csv": "039de5889b7828a4d7fb82fb5d3f7875203e7ee9381788c7926c442727d1f2d1",
+    "results/traces.jsonl.gz": "853d0fd79d85869fabba487e4c626f1625f7692eb975a802d4b9c6f6696b224a"
+  },
+  "audited_original": {
+    "episodes": 312,
+    "audited_events": 75086,
+    "audited_calls": 4368,
+    "audited_job_rows": 14949,
+    "exact_recorded_replays": 312,
+    "distinct_scenarios": 64,
+    "runtime_constraint_violations": 0,
+    "ledger_mismatches": 0
+  },
+  "recomputed_prior_paired_table_and_means_byte_identical": true,
+  "prior_evaluation_mean_loss": {
+    "minimal": 521.3509706965202,
+    "affected": 482.49739284753076,
+    "full": 477.41473690394696
+  },
+  "prior_full_minus_affected": {
+    "delta": -5.0826559435838705,
+    "delta_low": -25.892613780529818,
+    "delta_high": 12.444904862425608
+  }
+}

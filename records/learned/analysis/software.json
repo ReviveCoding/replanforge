@@ -1,0 +1,14 @@
+{
+  "pandas": "2.2.3",
+  "solver": "HiGHS",
+  "highs_version": "1.8.0",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "solver_threads": 1,
+  "per_call_solver_seconds": 0.065,
+  "solver_seed": 17,
+  "blas_thread_settings": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "duration": "Mean-one lognormal productive-work multiplier, log SD 0.20, by job, visit and machine. Policy sees nominal times and observed elapsed work only.",
+  "quality": "12% first-pass rework, at most one additional visit, duration standard 45% of original; losses charged once per original order.",
+  "batches": "Input admissions every 2s. Downstream single pack station starts with 3 ready or oldest waiting 1.5s; at most 3 orders, cycle 0.35+0.12 per order; shipment after completion.",
+  "resources": "Two operators from start through visit completion including breakdown. Three waiting slots per machine. FIFO external admission backlog. Three material types, initial three units each, replenishment one per type every four seconds capped at four. One unit per visit start. Live validation falls back or rejects plans that overfill queues.",
+  "ablations": "Additional static comparisons on first 8 fresh E4 tapes per standard load, paired on original customer orders. Quality and batches separately vs duration; individually relax labor, material and buffers vs all constrained. Exploratory 95% intervals.",
+  "objective": "Original customer release, due and priority held fixed, ship after successful processing and any packout. Record at 42s, then all orders cleared with mandatory repairs. No new decision calls after 42s."
+}

@@ -1,0 +1,205 @@
+{
+  "id": "g7_campaign_20261128_v1",
+  "d0_fixed": "restart-check-1a2d77f769bc49cd9a32c4349d8463c6",
+  "registered_sha256": "883af0206406fea5621ea6938d6773964955878f50375606b86a7efded03f604",
+  "schedule_sha256": "ac81318ee6b94fda665aed8d3e161e57492b9b427be7a4bf73c0b5c696d70503",
+  "catalog_sha256": "5617b7740973d084f72d3611f30f8708e71724f167dae2af9e84058871c58853",
+  "cells": [
+    [
+      "d2_bridge",
+      "D2",
+      "development",
+      "v1-bridge",
+      "base"
+    ],
+    [
+      "d2_1s",
+      "D2",
+      "development",
+      null,
+      "base"
+    ],
+    [
+      "d2_0s",
+      "D2",
+      "development",
+      "sensitivity",
+      "d2_trip_0"
+    ],
+    [
+      "d2_0p5s",
+      "D2",
+      "development",
+      "sensitivity",
+      "d2_trip_0p5"
+    ],
+    [
+      "d2_2s",
+      "D2",
+      "development",
+      "sensitivity",
+      "d2_trip_2"
+    ],
+    [
+      "d2_3s",
+      "D2",
+      "development",
+      "sensitivity",
+      "d2_trip_3"
+    ],
+    [
+      "d2_independent",
+      "D2",
+      "selection",
+      null,
+      "base"
+    ],
+    [
+      "d3_development",
+      "D3",
+      "development",
+      null,
+      "d3"
+    ],
+    [
+      "d3_independent",
+      "D3",
+      "selection",
+      null,
+      "d3"
+    ],
+    [
+      "d4_timing_dev",
+      "D4",
+      "development",
+      "timing",
+      "d4_timing"
+    ],
+    [
+      "d4_timing_cal",
+      "D4",
+      "calibration",
+      "timing",
+      "d4_timing"
+    ],
+    [
+      "d4_wall_dev",
+      "D4",
+      "development",
+      null,
+      "d4"
+    ],
+    [
+      "d4_wall_packing",
+      "D4",
+      "selection",
+      null,
+      "d4"
+    ],
+    [
+      "d4_wall_packing_rework",
+      "D4",
+      "selection",
+      "packing_rework",
+      "d4_rework"
+    ],
+    [
+      "d6_edges",
+      "D6",
+      "development",
+      "edge-screen",
+      "d6"
+    ],
+    [
+      "d5_independent",
+      "D5",
+      "selection",
+      null,
+      "from_calibration"
+    ],
+    [
+      "d6_placements",
+      "D6",
+      "selection",
+      null,
+      "from_edge_screen"
+    ],
+    [
+      "d3_aa",
+      "D3",
+      "aa",
+      null,
+      "d3"
+    ],
+    [
+      "d4_aa",
+      "D4",
+      "aa",
+      null,
+      "d4"
+    ]
+  ],
+  "d4_reference": {
+    "source": "d4_timing_dev",
+    "arm": "C11",
+    "reference_limit": 3,
+    "config": "forks"
+  },
+  "d5_forks": {
+    "sources": [
+      "d4_timing_dev",
+      "d4_timing_cal"
+    ],
+    "arm": "C00",
+    "config": "forks",
+    "penalty": 1.0,
+    "threshold": 0.0,
+    "multiplier": 1.0
+  },
+  "precision": {
+    "target_halfwidth_loss_points": 3.0,
+    "planning_draws": 2000,
+    "seed": 2751168,
+    "max_per_load": 1000,
+    "contrasts": {
+      "D2": [
+        "elapsed-eligible",
+        "elapsed-retain"
+      ],
+      "D3": [
+        "interaction",
+        "due_time_move-static_retain"
+      ],
+      "D4": [
+        "combined"
+      ],
+      "D5": [
+        "conservative-frequency"
+      ],
+      "D6": [
+        "selected-untrained"
+      ]
+    },
+    "discovery_sources": {
+      "D2": "d2_1s",
+      "D3": "d3_development",
+      "D4": "d4_wall_dev",
+      "D5": "d5_independent",
+      "D6": "d6_placements"
+    },
+    "allocation": "equal loads, round up to a full arm-order block; check empirical width on prespecified source before confirmation"
+  },
+  "service_margins": {
+    "delta": null,
+    "m1": null,
+    "m4": null
+  },
+  "field_ledger": null,
+  "conditional_residual": {
+    "penalty": 1.0,
+    "minimum_uncorrected_rmse": 3.0,
+    "development_folds": 2,
+    "mobility_label_source": null,
+    "shipment_label_source": "d4-reference"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_evidence_sha256": "2f4a1294d526e0a6384225f8fbfe62797b33a69d4d397ba64fa7692c4cc100ac",
+  "seeds": [9101, 9164],
+  "loads": ["moderate", "heavy"],
+  "arms": ["fixed", "adaptive", "adaptive_pair", "fixed_pair", "fixed_forecast", "pair_only"],
+  "repeat_every": 4,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 739142,
+  "family": [["adaptive_pair","fixed"],["fixed_pair","fixed"],["fixed_forecast","fixed_pair"],["pair_only","fixed"],["fixed_forecast","fixed"]],
+  "primary_outcome": "Mean of the two load-specific paired mean differences in official loss at 42 seconds. Lower is better. Complete all 128 scenario tapes without interim outcome selection.",
+  "uncertainty": "Resample complete scenario arms together within load. Report ordinary 95% intervals and, for the five planned contrasts, two-sided 99% Bonferroni percentile intervals. Promote a new operating-loss policy only with upper adjusted limit < 0 versus fixed and feasible replay. If the data do not distinguish variants, prioritize a less expensive supported rule.",
+  "secondary": "Per-load endpoints, true physical queue clearance after 42 without further elective calls, elapsed decision time, CPU, validators, highest-priority jobs and paired fixed repeats; exploratory 95% intervals.",
+  "timing": "One measured solver at a time. All work in an issuing call contributes to wall delay. The standard live validator is atomic in model time and timed separately. Retain the 65 ms internal solver limit on all MILP calls. Rerun fixed on each fourth seed per load. Randomize scenario and within-scenario arm order independently.",
+  "pair": "Both same-machine adjacent waiting jobs must lie inside the original affected set. Require improved unbounded raw objective and lower sum of weight-4 tardiness. Choose maximum strictly positive clipped 42-second gain including original terminal penalty; ties use earlier first slot start, greater raw gain, lower machine and slot. At most one swap per call.",
+  "fixed_pair": "Retain every fixed-affected MILP snapshot proposal with strictly better original objective than identity. Only if missing or non-improving, test one finite-horizon adjacent swap.",
+  "fixed_forecast": "Same fallback as fixed_pair. Forecast four paired independent future scenarios for this one candidate versus identity, through 42 with no elective recourse. Future orders and machine failures/repairs follow public generator priors conditioned on observed state. Do not veto ties. Extra planning time is measured and charged.",
+  "adaptive_pair": "Use the frozen E2 tree and its original MILP; only at minimal leaves test one finite-horizon adjacent swap.",
+  "pair_only": "Test one finite-horizon adjacent swap at every call. No MILP, no cross-machine elective moves; mandatory recovery is identical.",
+  "previous_ranges": [[101,112],[701,720],[2101,2132],[6101,6164],[8101,8196]],
+  "forecast_draws": 4
+}

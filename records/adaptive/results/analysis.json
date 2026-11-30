@@ -1,0 +1,164 @@
+{
+  "primary": {
+    "alternative": "adaptive",
+    "load": "both",
+    "metric": "operation_loss",
+    "n": 128,
+    "fixed_mean": 422.4763724179791,
+    "alternative_mean": 433.2680930634521,
+    "delta": 10.791720645472981,
+    "delta_low": 4.407102393736326,
+    "delta_high": 17.633711759848556,
+    "lower_n": 32,
+    "tie_n": 42,
+    "higher_n": 54,
+    "mean_abs_pair_difference": 21.93760031298502,
+    "relative_loss_reduction_pct": -2.5543962574068324,
+    "relative_low": -4.200031475331989,
+    "relative_high": -1.051529387945292
+  },
+  "selection": "fixed_affected",
+  "calls": {
+    "fixed_affected": {
+      "all": {
+        "affected": 1792
+      },
+      "nonempty": {
+        "affected": 1325
+      },
+      "meaningful": {},
+      "decisions": {
+        "no_live_gain": 207,
+        "applied": 626,
+        "no_candidate": 579,
+        "unchanged": 359,
+        "stale_rejected": 21
+      },
+      "status": {
+        "limit": 688,
+        "optimal": 637,
+        "empty": 467
+      },
+      "window_events": {
+        "arrival": 76,
+        "place": 199,
+        "fail": 16,
+        "finish": 57,
+        "start": 58,
+        "repair": 15
+      },
+      "solved_wall_ms": {
+        "p50": 67.13629799992304,
+        "p95": 72.267371599969,
+        "mean": 40.50151340528338
+      },
+      "routed_wall_ms": null
+    },
+    "adaptive": {
+      "all": {
+        "full": 1166,
+        "minimal": 335,
+        "affected": 291
+      },
+      "nonempty": {
+        "full": 848,
+        "minimal": 180,
+        "affected": 291
+      },
+      "meaningful": {
+        "full": 150,
+        "minimal": 177
+      },
+      "decisions": {
+        "no_live_gain": 199,
+        "unchanged": 527,
+        "applied": 488,
+        "no_candidate": 558,
+        "stale_rejected": 20
+      },
+      "status": {
+        "limit": 573,
+        "optimal": 746,
+        "empty": 473
+      },
+      "window_events": {
+        "arrival": 70,
+        "place": 126,
+        "finish": 60,
+        "start": 56,
+        "fail": 10,
+        "repair": 7
+      },
+      "solved_wall_ms": {
+        "p50": 19.477442000038536,
+        "p95": 71.8097766999449,
+        "mean": 34.41375893328443
+      },
+      "routed_wall_ms": {
+        "p50": 0.014592000013635698,
+        "p95": 0.026151949958830294,
+        "mean": 0.014796672990107547
+      }
+    },
+    "fixed_repeat": {
+      "all": {
+        "affected": 448
+      },
+      "nonempty": {
+        "affected": 342
+      },
+      "meaningful": {},
+      "decisions": {
+        "no_live_gain": 48,
+        "applied": 152,
+        "no_candidate": 147,
+        "stale_rejected": 9,
+        "unchanged": 92
+      },
+      "status": {
+        "limit": 185,
+        "optimal": 157,
+        "empty": 106
+      },
+      "window_events": {
+        "arrival": 20,
+        "place": 81,
+        "fail": 8,
+        "finish": 19,
+        "start": 18,
+        "repair": 2
+      },
+      "solved_wall_ms": {
+        "p50": 67.39995949999411,
+        "p95": 72.48240955002528,
+        "mean": 41.62047917836492
+      },
+      "routed_wall_ms": null
+    }
+  },
+  "windows": {
+    "component_differences": {
+      "in_sample_scope": {
+        "pre_return_cost": -0.12564249768326677,
+        "post_return_cost": -0.15376042693564282,
+        "terminal_penalty": -0.28794642857142855,
+        "terminal_wip": -0.010044642857142858,
+        "window_loss": -0.5673493531903372
+      },
+      "held_out_scope": {
+        "pre_return_cost": 0.01646171347368332,
+        "post_return_cost": 0.07572160196388454,
+        "terminal_penalty": 0.5558035714285714,
+        "terminal_wip": 0.029017857142857144,
+        "window_loss": 0.64798688686614
+      }
+    },
+    "first_decisions": {
+      "applied": 170,
+      "unchanged": 339,
+      "no_live_gain": 65,
+      "no_candidate": 380,
+      "stale_rejected": 6
+    }
+  }
+}

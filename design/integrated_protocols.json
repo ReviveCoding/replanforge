@@ -1,0 +1,25 @@
+{
+  "version": "g7-integrated-v1.1",
+  "loads": ["moderate", "transition", "heavy"],
+  "replicates_per_load": 12,
+  "order_seed": 2751167,
+  "bootstrap_seed": 2751168,
+  "stages": {
+    "D2": {"name":"g7_repair_mobility_v2","version":"g7-integrated-v1.2","first":960001,"arms":["retain","eligible","elapsed"]},
+    "D3": {"name":"g7_dispatch_mobility_v2","version":"g7-integrated-v1.2","first":980001,"arms":["static_retain","static_move","due_time_retain","due_time_move"]},
+    "D4": {"name":"g7_shipment_candidates_v1","first":1000001,"arms":["C00","C01","C10","C11"]},
+    "D5": {"name":"g7_conditional_deferral_v1","first":1020001,"arms":["incumbent","mean","conservative","frequency"]},
+    "D6": {"name":"g7_cross_training_v1","first":1040001,"arms":["untrained","utilization","urgent","selected","fully_qualified"]}
+  },
+  "split_offsets":{"development":0,"calibration":3000,"selection":6000,"confirmation":10000,"aa":15000},
+  "settings":{
+    "dispatch":"static","round_trip_s":1.0,"dedicated_repair":false,"mobility_rule":null,
+    "repair_bounds":[1.5,4.8],"mobility_residual":null,"external_budget_s":null,
+    "score_mode":"packing","rework_probability":null,"shipment_residual":null,
+    "future_count":16,"extra_futures":0,"uncertainty_multiplier":null,"gain_threshold":null,
+    "deferral_model":null,"hold_frequency":null,"qualification_matrix":null,"placements":null,
+    "skill_speed":1.0,"training_hours":null,"fixed_return_s":null,
+    "delta":null,"m1":null,"m4":null,"confirm_contrasts":null,"confirmation_n":null,"bootstrap_draws":20000,
+    "load_weights":null,"incomplete_loss_bounds":null
+  }
+}

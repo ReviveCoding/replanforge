@@ -1,0 +1,12 @@
+{
+  "verified_group_holdout_folds": 5,
+  "dev_full_episodes": 64,
+  "dev_full_calls": 896,
+  "dev_full_events": 15500,
+  "forks": 960,
+  "suffix_calls": 2610,
+  "eval_full_episodes": 288,
+  "eval_full_calls": 4032,
+  "eval_full_events": 69108,
+  "feasibility_or_ledger_mismatches": 0
+}

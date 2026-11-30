@@ -1,0 +1,10 @@
+{
+  "episodes": 312,
+  "audited_events": 75086,
+  "audited_calls": 4368,
+  "audited_job_rows": 14949,
+  "exact_recorded_replays": 312,
+  "distinct_scenarios": 64,
+  "runtime_constraint_violations": 0,
+  "ledger_mismatches": 0
+}

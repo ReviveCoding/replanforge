@@ -1,0 +1,222 @@
+{
+  "opportunities": 911,
+  "physically_feasible": {
+    "both": 487,
+    "insert_only": 136,
+    "neither": 288
+  },
+  "qualifying_family_coverage": {
+    "neither": 514,
+    "insert_only": 154,
+    "both": 130,
+    "exchange_only": 113
+  },
+  "overlap": {
+    "exchange": 56,
+    "chosen_worse": 52,
+    "realized_tie": 26,
+    "insert": 74,
+    "chosen_better": 52
+  },
+  "selected_projection_vs_realization": {
+    "insert": {
+      "total": {
+        "projected_mean": -11.84237469850823,
+        "actual_mean": -2.4444985831996564,
+        "worsened": 97,
+        "all": 284
+      },
+      "lower": {
+        "projected_mean": -9.337225183681548,
+        "actual_mean": -4.250531602933618,
+        "worsened": 80,
+        "all": 284
+      },
+      "high": {
+        "projected_mean": -2.505149514826685,
+        "actual_mean": 1.8060330197339607,
+        "worsened": 83,
+        "all": 284
+      }
+    },
+    "exchange": {
+      "total": {
+        "projected_mean": -4.7812425405082495,
+        "actual_mean": -7.7322083771486465,
+        "worsened": 53,
+        "all": 243
+      },
+      "lower": {
+        "projected_mean": -3.6102194878021083,
+        "actual_mean": -4.913210777648747,
+        "worsened": 58,
+        "all": 243
+      },
+      "high": {
+        "projected_mean": -1.1710230527061438,
+        "actual_mean": -2.8189975994998986,
+        "worsened": 52,
+        "all": 243
+      }
+    },
+    "combined": {
+      "total": {
+        "projected_mean": -9.961291147181365,
+        "actual_mean": -4.525515238813636,
+        "worsened": 122,
+        "all": 397
+      },
+      "lower": {
+        "projected_mean": -7.742755106520263,
+        "actual_mean": -4.17891791442698,
+        "worsened": 111,
+        "all": 397
+      },
+      "high": {
+        "projected_mean": -2.218536040661104,
+        "actual_mean": -0.346597324386657,
+        "worsened": 107,
+        "all": 397
+      }
+    }
+  },
+  "conditional_oracle_gap": 6.377753202282635,
+  "live_minus_snapshot_mean": -0.21116468652246798,
+  "arm_counts": {
+    "simple": {
+      "episodes": 640,
+      "calls": 8960,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 0,
+      "applied": 0,
+      "insert": 0,
+      "exchange": 0,
+      "fallback": 0,
+      "fallback_applied": 0
+    },
+    "insert": {
+      "episodes": 640,
+      "calls": 8960,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 272,
+      "applied": 259,
+      "insert": 259,
+      "exchange": 0,
+      "fallback": 13,
+      "fallback_applied": 10,
+      "proposed_search_ms_median_p95": [
+        0.13845300054526888,
+        0.4252816515872836
+      ],
+      "proposed_validation_ms_median_p95": [
+        0.1297960006922949,
+        0.30881584771123
+      ],
+      "return_choices": {
+        "compound": 259,
+        "route_rejected": 10,
+        "lost_projected_advantage": 3
+      }
+    },
+    "exchange": {
+      "episodes": 640,
+      "calls": 8960,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 227,
+      "applied": 221,
+      "insert": 0,
+      "exchange": 221,
+      "fallback": 6,
+      "fallback_applied": 4,
+      "proposed_search_ms_median_p95": [
+        0.10661600026651286,
+        0.34553259865788266
+      ],
+      "proposed_validation_ms_median_p95": [
+        0.12474400136852637,
+        0.2615587000036612
+      ],
+      "return_choices": {
+        "compound": 221,
+        "route_rejected": 4,
+        "lost_projected_advantage": 2
+      }
+    },
+    "combined": {
+      "episodes": 640,
+      "calls": 8960,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 381,
+      "applied": 366,
+      "insert": 218,
+      "exchange": 148,
+      "fallback": 15,
+      "fallback_applied": 11,
+      "proposed_search_ms_median_p95": [
+        0.17077099982998334,
+        0.5121530011820141
+      ],
+      "proposed_validation_ms_median_p95": [
+        0.12513299952843226,
+        0.23955199867486954
+      ],
+      "return_choices": {
+        "compound": 366,
+        "route_rejected": 10,
+        "lost_projected_advantage": 5
+      }
+    },
+    "fixed": {
+      "episodes": 128,
+      "calls": 1792,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 0,
+      "applied": 0,
+      "insert": 0,
+      "exchange": 0,
+      "fallback": 0,
+      "fallback_applied": 0
+    },
+    "forecast": {
+      "episodes": 128,
+      "calls": 1792,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 0,
+      "applied": 0,
+      "insert": 0,
+      "exchange": 0,
+      "fallback": 0,
+      "fallback_applied": 0
+    },
+    "combined_snapshot": {
+      "episodes": 128,
+      "calls": 1792,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 97,
+      "applied": 93,
+      "insert": 55,
+      "exchange": 38,
+      "fallback": 0,
+      "fallback_applied": 0
+    },
+    "simple_repeat": {
+      "episodes": 128,
+      "calls": 1792,
+      "busy": 0,
+      "pending": 0,
+      "proposals": 0,
+      "applied": 0,
+      "insert": 0,
+      "exchange": 0,
+      "fallback": 0,
+      "fallback_applied": 0
+    }
+  }
+}

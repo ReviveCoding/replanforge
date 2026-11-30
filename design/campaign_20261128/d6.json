@@ -1,0 +1,16 @@
+{
+  "qualification_matrix": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "skill_speed": 1.0,
+  "mobility_rule": "elapsed"
+}

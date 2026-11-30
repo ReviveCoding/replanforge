@@ -1,0 +1,1020 @@
+{
+  "development_selection": "affected",
+  "development_means": {
+    "minimal": 478.0529635235789,
+    "full": 454.88433521635255,
+    "affected": 424.5511603175027
+  },
+  "test_calls": {
+    "minimal": {
+      "counts": {
+        "optimal": 403,
+        "empty": 157
+      },
+      "decisions": {
+        "unchanged": 403,
+        "no_candidate": 157
+      },
+      "invalid": {},
+      "windows": {
+        "finish": 1,
+        "start": 1
+      },
+      "cpu": {
+        "mean": 0.0014259338188583447,
+        "p50": 0.0012788999999990835,
+        "p95": 0.001960959499997016,
+        "max": 0.030201888999997095
+      },
+      "wall": {
+        "mean": 0.0014592880148928847,
+        "p50": 0.0012814530000468949,
+        "p95": 0.0019633598003110813,
+        "max": 0.04239724599983674
+      },
+      "mobile": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "waiting": {
+        "mean": 9.821339950372208,
+        "p50": 8.0,
+        "p95": 22.0,
+        "max": 36.0
+      },
+      "solver_wall": {
+        "mean": 0.0009995712903388362,
+        "p50": 0.0009399199998370023,
+        "p95": 0.0013846091000232262,
+        "max": 0.006924992999756796
+      }
+    },
+    "affected": {
+      "counts": {
+        "optimal": 166,
+        "empty": 158,
+        "limit": 236
+      },
+      "decisions": {
+        "applied": 190,
+        "no_candidate": 201,
+        "unchanged": 91,
+        "no_live_gain": 68,
+        "stale_rejected": 10
+      },
+      "invalid": {
+        "already_started": 8,
+        "destination_down": 21,
+        "frozen_live_slot": 5,
+        "source_repaired": 3
+      },
+      "windows": {
+        "arrival": 23,
+        "place": 63,
+        "finish": 24,
+        "start": 22,
+        "repair": 6,
+        "fail": 8
+      },
+      "cpu": {
+        "mean": 0.0444239471890545,
+        "p50": 0.0674120545000001,
+        "p95": 0.07227362609999588,
+        "max": 0.0817241150000001
+      },
+      "wall": {
+        "mean": 0.04451303112189146,
+        "p50": 0.06746799349980392,
+        "p95": 0.07277534644995284,
+        "max": 0.08173003100000642
+      },
+      "mobile": {
+        "mean": 6.019900497512438,
+        "p50": 5.0,
+        "p95": 15.0,
+        "max": 24.0
+      },
+      "waiting": {
+        "mean": 9.57960199004975,
+        "p50": 8.0,
+        "p95": 21.0,
+        "max": 33.0
+      },
+      "solver_wall": {
+        "mean": 0.04360106751242548,
+        "p50": 0.06670511949982938,
+        "p95": 0.07096612835002816,
+        "max": 0.08076575299992328
+      }
+    },
+    "full": {
+      "counts": {
+        "optimal": 126,
+        "empty": 156,
+        "limit": 278
+      },
+      "decisions": {
+        "applied": 126,
+        "no_candidate": 295,
+        "unchanged": 72,
+        "no_live_gain": 60,
+        "stale_rejected": 7
+      },
+      "invalid": {
+        "already_started": 6,
+        "destination_down": 18,
+        "source_repaired": 6,
+        "frozen_live_slot": 2
+      },
+      "windows": {
+        "arrival": 24,
+        "place": 74,
+        "finish": 24,
+        "start": 21,
+        "repair": 6,
+        "fail": 9
+      },
+      "cpu": {
+        "mean": 0.05211473107673279,
+        "p50": 0.06840545549999888,
+        "p95": 0.08055931160000399,
+        "max": 0.09186808500000154
+      },
+      "wall": {
+        "mean": 0.05230257727721932,
+        "p50": 0.06850867599996491,
+        "p95": 0.0808395721997158,
+        "max": 0.09187268799996673
+      },
+      "mobile": {
+        "mean": 9.549504950495049,
+        "p50": 8.0,
+        "p95": 21.0,
+        "max": 33.0
+      },
+      "waiting": {
+        "mean": 9.549504950495049,
+        "p50": 8.0,
+        "p95": 21.0,
+        "max": 33.0
+      },
+      "solver_wall": {
+        "mean": 0.05094029447029765,
+        "p50": 0.06722893050005041,
+        "p95": 0.07824425079988938,
+        "max": 0.08932555499995942
+      }
+    }
+  },
+  "examples": {
+    "mandatory": {
+      "load": "moderate",
+      "seed": 704,
+      "scope": "minimal",
+      "event": {
+        "time": 12.257227850310466,
+        "kind": "fail",
+        "machine": 0,
+        "cycle": 0,
+        "job": 13,
+        "invalid_queue": [
+          14,
+          17
+        ],
+        "productive_age": 10.651229508616092,
+        "constraint": "unavailable_machine"
+      },
+      "transfers": [
+        {
+          "time": 12.257227850310466,
+          "kind": "place",
+          "job": 14,
+          "source": 0,
+          "dest": 1
+        },
+        {
+          "time": 12.257227850310466,
+          "kind": "place",
+          "job": 17,
+          "source": 0,
+          "dest": 1
+        }
+      ]
+    },
+    "already_started": {
+      "load": "heavy",
+      "seed": 717,
+      "scope": "affected",
+      "window_events": [
+        {
+          "time": 37.50143171150714,
+          "kind": "finish",
+          "job": 17,
+          "machine": 0
+        },
+        {
+          "time": 37.50143171150714,
+          "kind": "start",
+          "job": 39,
+          "machine": 0
+        },
+        {
+          "time": 37.54512565838167,
+          "kind": "finish",
+          "job": 48,
+          "machine": 1
+        },
+        {
+          "time": 37.54512565838167,
+          "kind": "start",
+          "job": 50,
+          "machine": 1
+        }
+      ],
+      "record": {
+        "id": 12,
+        "called_at": 37.5,
+        "apply_at": 37.5720521610001,
+        "compute_wall_s": 0.07205216100010148,
+        "status": "limit",
+        "snapshot": [
+          [
+            39,
+            43,
+            44,
+            49,
+            58
+          ],
+          [
+            50,
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            47,
+            57,
+            56,
+            24,
+            31,
+            16,
+            25,
+            59,
+            60
+          ],
+          []
+        ],
+        "proposal": [
+          [
+            47,
+            44,
+            43,
+            39,
+            49,
+            58,
+            16
+          ],
+          [
+            50,
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            56,
+            59,
+            31,
+            25,
+            60,
+            24,
+            57
+          ],
+          []
+        ],
+        "before": [
+          [
+            43,
+            44,
+            49,
+            58
+          ],
+          [
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            47,
+            57,
+            56,
+            24,
+            31,
+            16,
+            25,
+            59,
+            60
+          ],
+          []
+        ],
+        "after": [
+          [
+            47,
+            44,
+            43,
+            49,
+            58,
+            16
+          ],
+          [
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            56,
+            59,
+            31,
+            25,
+            60,
+            24,
+            57
+          ],
+          []
+        ],
+        "decision": "applied",
+        "invalid": [
+          {
+            "constraint": "already_started",
+            "job": 39,
+            "phase": "active",
+            "handling": "project_out"
+          }
+        ],
+        "locked_removed": [
+          39
+        ],
+        "current_score": 929.2186284613729,
+        "merged_score": 834.6063032791873
+      }
+    },
+    "partial_application": {
+      "load": "heavy",
+      "seed": 717,
+      "scope": "affected",
+      "window_events": [
+        {
+          "time": 37.50143171150714,
+          "kind": "finish",
+          "job": 17,
+          "machine": 0
+        },
+        {
+          "time": 37.50143171150714,
+          "kind": "start",
+          "job": 39,
+          "machine": 0
+        },
+        {
+          "time": 37.54512565838167,
+          "kind": "finish",
+          "job": 48,
+          "machine": 1
+        },
+        {
+          "time": 37.54512565838167,
+          "kind": "start",
+          "job": 50,
+          "machine": 1
+        }
+      ],
+      "record": {
+        "id": 12,
+        "called_at": 37.5,
+        "apply_at": 37.5720521610001,
+        "compute_wall_s": 0.07205216100010148,
+        "status": "limit",
+        "snapshot": [
+          [
+            39,
+            43,
+            44,
+            49,
+            58
+          ],
+          [
+            50,
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            47,
+            57,
+            56,
+            24,
+            31,
+            16,
+            25,
+            59,
+            60
+          ],
+          []
+        ],
+        "proposal": [
+          [
+            47,
+            44,
+            43,
+            39,
+            49,
+            58,
+            16
+          ],
+          [
+            50,
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            56,
+            59,
+            31,
+            25,
+            60,
+            24,
+            57
+          ],
+          []
+        ],
+        "before": [
+          [
+            43,
+            44,
+            49,
+            58
+          ],
+          [
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            47,
+            57,
+            56,
+            24,
+            31,
+            16,
+            25,
+            59,
+            60
+          ],
+          []
+        ],
+        "after": [
+          [
+            47,
+            44,
+            43,
+            49,
+            58,
+            16
+          ],
+          [
+            51,
+            11,
+            23,
+            40,
+            42,
+            46,
+            56,
+            59,
+            31,
+            25,
+            60,
+            24,
+            57
+          ],
+          []
+        ],
+        "decision": "applied",
+        "invalid": [
+          {
+            "constraint": "already_started",
+            "job": 39,
+            "phase": "active",
+            "handling": "project_out"
+          }
+        ],
+        "locked_removed": [
+          39
+        ],
+        "current_score": 929.2186284613729,
+        "merged_score": 834.6063032791873
+      }
+    },
+    "destination_down": {
+      "load": "heavy",
+      "seed": 720,
+      "scope": "affected",
+      "window_events": [
+        {
+          "time": 22.504057097881798,
+          "kind": "fail",
+          "machine": 2,
+          "cycle": 1,
+          "job": 29,
+          "invalid_queue": [
+            27,
+            32,
+            38,
+            39
+          ],
+          "productive_age": 14.26792519278942,
+          "constraint": "unavailable_machine"
+        }
+      ],
+      "record": {
+        "id": 7,
+        "called_at": 22.5,
+        "apply_at": 22.570127910000338,
+        "compute_wall_s": 0.07012791000033758,
+        "status": "limit",
+        "snapshot": [
+          [
+            35,
+            37,
+            40,
+            41
+          ],
+          [
+            19,
+            22,
+            17,
+            14,
+            28
+          ],
+          [
+            27,
+            32,
+            38,
+            39
+          ]
+        ],
+        "proposal": [
+          [
+            35,
+            41,
+            40,
+            37
+          ],
+          [
+            19,
+            22,
+            17,
+            14,
+            28
+          ],
+          [
+            27,
+            32,
+            39,
+            38
+          ]
+        ],
+        "before": [
+          [
+            35,
+            37,
+            40,
+            41,
+            27
+          ],
+          [
+            19,
+            22,
+            17,
+            14,
+            28,
+            32,
+            38,
+            39
+          ],
+          []
+        ],
+        "after": [
+          [
+            35,
+            37,
+            40,
+            41,
+            27
+          ],
+          [
+            19,
+            22,
+            17,
+            14,
+            28,
+            32,
+            38,
+            39
+          ],
+          []
+        ],
+        "decision": "stale_rejected",
+        "invalid": [
+          {
+            "constraint": "destination_down",
+            "job": 38,
+            "dest": 2,
+            "handling": "reject"
+          },
+          {
+            "constraint": "destination_down",
+            "job": 39,
+            "dest": 2,
+            "handling": "reject"
+          }
+        ],
+        "locked_removed": [],
+        "current_score": 269.8061833091602,
+        "merged_score": null
+      }
+    },
+    "frozen_live_slot": {
+      "load": "heavy",
+      "seed": 714,
+      "scope": "affected",
+      "window_events": [
+        {
+          "time": 22.504349750038358,
+          "kind": "arrival",
+          "job": 39
+        }
+      ],
+      "record": {
+        "id": 7,
+        "called_at": 22.5,
+        "apply_at": 22.508885226000075,
+        "compute_wall_s": 0.008885226000074908,
+        "status": "optimal",
+        "snapshot": [
+          [
+            17,
+            21,
+            33,
+            35,
+            20,
+            34,
+            28,
+            22
+          ],
+          [],
+          [
+            15,
+            19,
+            18,
+            36,
+            38
+          ]
+        ],
+        "proposal": [
+          [
+            17,
+            21,
+            33,
+            35,
+            20,
+            34,
+            28,
+            22
+          ],
+          [
+            36,
+            18
+          ],
+          [
+            15,
+            19,
+            38
+          ]
+        ],
+        "before": [
+          [
+            17,
+            21,
+            33,
+            35,
+            20,
+            34,
+            28,
+            22
+          ],
+          [],
+          [
+            15,
+            19,
+            18,
+            36,
+            38,
+            39
+          ]
+        ],
+        "after": [
+          [
+            17,
+            21,
+            33,
+            35,
+            20,
+            34,
+            28,
+            22
+          ],
+          [],
+          [
+            15,
+            19,
+            18,
+            36,
+            38,
+            39
+          ]
+        ],
+        "decision": "stale_rejected",
+        "invalid": [
+          {
+            "constraint": "frozen_live_slot",
+            "job": 39,
+            "machine": 2,
+            "slot": 5,
+            "handling": "reject"
+          }
+        ],
+        "locked_removed": [],
+        "current_score": 338.55907702197845,
+        "merged_score": null
+      }
+    },
+    "arrival_during_applied": {
+      "load": "heavy",
+      "seed": 714,
+      "scope": "affected",
+      "window_events": [
+        {
+          "time": 31.55936989732767,
+          "kind": "arrival",
+          "job": 51
+        }
+      ],
+      "record": {
+        "id": 10,
+        "called_at": 31.5,
+        "apply_at": 31.572970510000232,
+        "compute_wall_s": 0.07297051000023203,
+        "status": "limit",
+        "snapshot": [
+          [
+            35,
+            20,
+            34,
+            28,
+            36,
+            44,
+            49,
+            45
+          ],
+          [],
+          [
+            42,
+            46,
+            43,
+            48,
+            41,
+            22,
+            19,
+            18
+          ]
+        ],
+        "proposal": [
+          [
+            45,
+            49,
+            20,
+            35,
+            44,
+            28,
+            34,
+            36,
+            22
+          ],
+          [],
+          [
+            42,
+            46,
+            43,
+            48,
+            41,
+            19,
+            18
+          ]
+        ],
+        "before": [
+          [
+            35,
+            20,
+            34,
+            28,
+            36,
+            44,
+            49,
+            45,
+            51
+          ],
+          [],
+          [
+            42,
+            46,
+            43,
+            48,
+            41,
+            22,
+            19,
+            18
+          ]
+        ],
+        "after": [
+          [
+            45,
+            49,
+            20,
+            35,
+            44,
+            28,
+            34,
+            36,
+            51,
+            22
+          ],
+          [],
+          [
+            42,
+            46,
+            43,
+            48,
+            41,
+            19,
+            18
+          ]
+        ],
+        "decision": "applied",
+        "invalid": [],
+        "locked_removed": [],
+        "current_score": 509.53980076165516,
+        "merged_score": 477.21924802300873
+      }
+    },
+    "source_repaired": {
+      "load": "heavy",
+      "seed": 711,
+      "scope": "full",
+      "window_events": [
+        {
+          "time": 4.519230691905707,
+          "kind": "fail",
+          "machine": 2,
+          "cycle": 0,
+          "job": 9,
+          "invalid_queue": [
+            10,
+            13
+          ],
+          "productive_age": 4.519230691905707,
+          "constraint": "unavailable_machine"
+        },
+        {
+          "time": 4.555783383933144,
+          "kind": "fail",
+          "machine": 0,
+          "cycle": 0,
+          "job": 4,
+          "invalid_queue": [
+            6,
+            11,
+            10,
+            13
+          ],
+          "productive_age": 4.555783383933144,
+          "constraint": "unavailable_machine"
+        }
+      ],
+      "record": {
+        "id": 1,
+        "called_at": 4.5,
+        "apply_at": 4.5685794880000685,
+        "compute_wall_s": 0.06857948800006852,
+        "status": "limit",
+        "snapshot": [
+          [
+            6,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            10,
+            13
+          ]
+        ],
+        "proposal": [
+          [
+            3,
+            13,
+            11,
+            12
+          ],
+          [
+            10,
+            6
+          ],
+          []
+        ],
+        "before": [
+          [],
+          [
+            3,
+            12,
+            6,
+            11,
+            10
+          ],
+          []
+        ],
+        "after": [
+          [],
+          [
+            3,
+            12,
+            6,
+            11,
+            10
+          ],
+          []
+        ],
+        "decision": "stale_rejected",
+        "invalid": [
+          {
+            "constraint": "destination_down",
+            "job": 3,
+            "dest": 0,
+            "handling": "reject"
+          },
+          {
+            "constraint": "source_repaired",
+            "job": 6,
+            "handling": "reject"
+          },
+          {
+            "constraint": "source_repaired",
+            "job": 10,
+            "handling": "reject"
+          },
+          {
+            "constraint": "destination_down",
+            "job": 11,
+            "dest": 0,
+            "handling": "reject"
+          },
+          {
+            "constraint": "destination_down",
+            "job": 12,
+            "dest": 0,
+            "handling": "reject"
+          },
+          {
+            "constraint": "destination_down",
+            "job": 13,
+            "dest": 0,
+            "handling": "reject"
+          }
+        ],
+        "locked_removed": [],
+        "current_score": 23.275231464640225,
+        "merged_score": null
+      }
+    }
+  }
+}

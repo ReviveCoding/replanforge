@@ -1,0 +1,38 @@
+{
+  "ablation": {
+    "exact_replays": 120,
+    "ledger_events": 48238,
+    "scenario_conditions": 120,
+    "scenarios": 24,
+    "verified_calls": 1680
+  },
+  "budget": {
+    "exact_replays": 288,
+    "ledger_events": 70881,
+    "scenario_conditions": 96,
+    "scenarios": 96,
+    "verified_calls": 4032
+  },
+  "fresh_unique_scenarios": 1296,
+  "measured": {
+    "exact_replays": 4512,
+    "ledger_events": 1268567,
+    "scenario_conditions": 1128,
+    "scenarios": 1128,
+    "verified_calls": 63168
+  },
+  "mismatches": 0,
+  "nominee": "capacity",
+  "pilot": {
+    "forked_action_paths": 1776,
+    "independent_futures": 768,
+    "states": 48
+  },
+  "shop": {
+    "exact_replays": 576,
+    "ledger_events": 214369,
+    "scenario_conditions": 288,
+    "scenarios": 72,
+    "verified_calls": 8064
+  }
+}

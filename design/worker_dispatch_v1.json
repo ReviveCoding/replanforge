@@ -1,0 +1,17 @@
+{
+  "trial": "worker_dispatch_v1",
+  "purpose": "Prospective first-stage paired comparison of last-worker dispatch in the synthetic G7 resources shop.",
+  "arms": ["static", "due_time"],
+  "loads": {"moderate": 880001, "transition": 881001, "heavy": 882001},
+  "pairs_per_load": 24,
+  "order_seed": 92716031,
+  "bootstrap_seed": 92716032,
+  "bootstrap_replicates": 20000,
+  "baseline": "Audited insertion/exchange scheduler, original earliest-release worker dispatch.",
+  "candidate": "When only one operator is free, change a lower-weight first choice only for a runnable weight-4 queue head with a strictly earlier due date and nominal service on its own machine no longer than the original choice. Break ties by due date, nominal duration, release and machine index. Never displace active work.",
+  "conditions": "Three machines, two assigned workers including interrupted visits, original stocks/buffers, quality/rework and shipment batching. The original 65 ms internal solver limit and 3 s replan schedule through 42 s apply to both arms. Dispatch remains active through the final shipment.",
+  "primary": "Equal-load mean of the within-scenario candidate-minus-static total loss through shipment of every original order. A negative difference favors the candidate. Stratified paired percentile bootstrap, 95 percent. This is an initial prospective comparison, with no power claim.",
+  "secondary": "42 s loss, final weight-1 tardiness per admitted weight-1 order, absolute weight-4 42 s loss in the worst 5 percent, final shipment time, measured scheduler latency, and rule changes. No calibrated noninferiority margin or safety certification.",
+  "timing": "One solver at a time, one synthetic warmup, equal AB/BA counts within load, shuffled pair order. Both policies see identical exogenous streams for each seed. Actual elapsed solver and selection time affects the plant. Replay both recorded arms after measurement.",
+  "hardware_transfer": "No worker transfer and no third operator in either arm."
+}

@@ -1,0 +1,17 @@
+{
+  "nominee": "capacity",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "routing": "static",
+  "scipy": "1.17.0",
+  "source": {
+    "base.py": "7114060cfa7305c72daec3dd496e08b7d4bdd47cf4a93e9c834b9e56f9cc379f",
+    "design/frequency.json": "7b0c4cdfebe203ae2f27bb8b6ceadd269f25d131ebc3ccfa2e6705d17df939a4",
+    "design/nomination.json": "a476318320aff6a09ccec3ec0caac8903d76f8f7bd52a38ac7f5246477304555",
+    "design/protocol.json": "fa5f500166ec251a44dfc192f6fab4eb36f8ba372703af6224a38e0cf87e8889",
+    "engine/frozen_model.json": "d50db15a644a7dfc34c0f8f7eeece97afd0bb3b1a87d835deb6a5cb897e40877",
+    "measured.py": "7086662681ca6fdaa7529945a8e22f074fe89d0d4545f0648b2483cf47d13238",
+    "results/primary.json": "99f5f89fa37401e4cfa1ab73dccb651a33436e545c587f316c3b86e8bd350dc8"
+  }
+}

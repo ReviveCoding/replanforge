@@ -1,0 +1,22 @@
+{
+  "version": "G7 first fixed-scope comparison 1.0",
+  "machines": 3,
+  "horizon_s": 42.0,
+  "arrival_end_s": 38.0,
+  "first_call_s": 1.5,
+  "call_interval_s": 3.0,
+  "solver_limit_s": 0.065,
+  "simulation_seconds_per_wall_second": 1.0,
+  "flow_cost": 0.05,
+  "unfinished_penalty_per_weight": 6.0,
+  "arrival_rate_per_s": {"moderate": 0.82, "heavy": 1.45},
+  "initial_jobs": {"moderate": 5, "heavy": 8},
+  "development_seed_range_inclusive": [101, 112],
+  "evaluation_seed_range_inclusive": [701, 720],
+  "scopes": ["minimal", "affected", "full"],
+  "solver_threads": 1,
+  "solver_rng_seed": 17,
+  "practical_gain_gate": "First comparison estimates fixed-scope effects; no promotion of an adaptive policy.",
+  "development_selection": "Minimum equally load-weighted mean measured-delay operating loss; ties within 1e-8 use minimal, affected, full order.",
+  "interval": "Paired bootstrap of scenario seeds, resampled separately within the two loads, 10000 draws; descriptive 95% percentile intervals."
+}

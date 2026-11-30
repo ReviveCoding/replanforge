@@ -1,0 +1,15 @@
+{
+  "charged_calls": 83664,
+  "duplicate_seed_across_fresh_cohorts": 0,
+  "exact_replays": 5976,
+  "fresh_independent_scenarios": 1536,
+  "intentionally_reused_tapes": "24 of 72 shop tapes for the one-component ablations",
+  "ledger_events": 1729933,
+  "measured_paths": 5976,
+  "pilot": {
+    "forked_action_paths": 1776,
+    "independent_futures": 768,
+    "states": 48
+  },
+  "policy_hash_mismatch": 0
+}

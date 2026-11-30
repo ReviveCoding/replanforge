@@ -1,0 +1,8 @@
+/.venv/
+/results/
+/mirror/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.partial
+/replanforge-evidence-*.tar.gz

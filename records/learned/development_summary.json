@@ -1,0 +1,45 @@
+{
+  "paths": 228,
+  "seeds": 220,
+  "states": 397,
+  "rows": 621,
+  "reps": 527,
+  "new_solves": 1818,
+  "severe_rows": 115,
+  "auc_base": 0.6342326860285272,
+  "auc_probe": 0.6741708197284757,
+  "brier_base": 0.1474004461741699,
+  "brier_probe": 0.1461591413192944,
+  "total_mae_static": 28.866212304243593,
+  "total_mae_oof": 29.40647205221461,
+  "states_by_load": {
+    "moderate": 12,
+    "heavy": 385
+  },
+  "threshold": {
+    "class1": 0.0,
+    "peer": 7.812760695636601,
+    "prob": 0.27251382722967277,
+    "burden": 17.334757815834116
+  },
+  "frequency": {
+    "insert": {
+      "n": 154,
+      "actions": 104,
+      "act": 0.6753246753246753,
+      "insert_share": 1.0
+    },
+    "both": {
+      "n": 130,
+      "actions": 118,
+      "act": 0.9076923076923077,
+      "insert_share": 0.3644067796610169
+    },
+    "exchange": {
+      "n": 113,
+      "actions": 100,
+      "act": 0.8849557522123894,
+      "insert_share": 0.0
+    }
+  }
+}
