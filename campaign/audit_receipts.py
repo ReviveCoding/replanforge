@@ -34,9 +34,10 @@ def matching_roots(name, omit_restart_report=False):
 
 
 def check_lock(root, expected_protocol):
-    lock = json.loads((root / "protocol-lock.json").read_bytes())
+    raw = (root / "protocol-lock.json").read_bytes()
+    lock = json.loads(raw)
     require(lock == dict(T.provenance(), protocol=expected_protocol), f"Provenance mismatch at {root}")
-    return T.digest_file(root / "protocol-lock.json")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def check_pair(root, load, seed, order, lock_hash):
