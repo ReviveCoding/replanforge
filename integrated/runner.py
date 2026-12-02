@@ -236,7 +236,8 @@ def read_cases(p):
         if path.name != f"{row['load']}_{row['seed']}.json":
             raise ValueError("Case filename differs from scenario identity")
         rows.append(row)
-    if any(r["lock"] != digest(lock) for r in rows):
+    lock_digest = digest(lock)
+    if any(r["lock"] != lock_digest for r in rows):
         raise ValueError("Checkpoint lock differs")
     cohort(p, rows)
     if any(
