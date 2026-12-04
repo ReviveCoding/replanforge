@@ -11,6 +11,20 @@ from .legacy import trial
 from .protocol import digest, wire
 
 
+def iter_union(roots, pattern):
+    """Yield unique entries in relative-path order, comparing mirrored bytes."""
+    paths = defaultdict(list)
+    for root in roots:
+        for path in root.glob(pattern):
+            paths[path.relative_to(root)].append(path)
+    for relative in sorted(paths):
+        first, *copies = paths[relative]
+        payload = first.read_bytes()
+        if any(path.read_bytes() != payload for path in copies):
+            raise ValueError(f"Divergent evidence: {relative}")
+        yield relative, payload
+
+
 def read_union(roots, pattern):
     found = {}
     for root in roots:

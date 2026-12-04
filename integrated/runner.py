@@ -11,7 +11,7 @@ from .analysis import summarize, policy_adoption, quantile, first_shipment_chang
 from .legacy import trial
 from .shipment import changed_at_return
 from .protocol import ROOT, LOADS, CATALOG, plan, seed_registry, digest
-from .storage import session, checkpoint, inventory, read_union
+from .storage import iter_union, session, checkpoint, inventory, read_union
 
 
 def roots_for(p):
@@ -229,10 +229,9 @@ def read_cases(p):
     lock = json.loads(next(iter(locks.values())))
     if lock["protocol"] != p:
         raise ValueError("Requested design differs from stored design")
-    records = read_union(roots, "cases/*.json")
     rows = []
-    for path in sorted(records):
-        row = json.loads(records[path])
+    for path, payload in iter_union(roots, "cases/*.json"):
+        row = json.loads(payload)
         if path.name != f"{row['load']}_{row['seed']}.json":
             raise ValueError("Case filename differs from scenario identity")
         rows.append(row)
