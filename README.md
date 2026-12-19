@@ -31,6 +31,16 @@ python -m unittest discover -s tests -v
 
 The comparison reads the 640 paired rows in `reference/displaced_jobs.csv`. It checks the seed registry, gives both loads equal weight, repeats the registered 30,000 bootstrap draws and compares the result with the archived estimates. The test suite covers event ordering, solver returns during breakdowns, batching, dispatch decisions, independent replay, missing observations and interrupted writes.
 
+### Isolate a failed integration check
+
+To reproduce a failed write or retry in [the integration suite](tests/test_integrated.py), run just the storage cases from the same environment.
+
+```bash
+python -m unittest discover -s tests -p test_integrated.py -k StoreTest -v
+```
+
+Replace `StoreTest` with `PlanTest` for fingerprints and splits, `ArithmeticTest` for cohort weights and missing observations, `PhysicalTest` for event order and repair decisions, `FieldTest` for worker movement or `IntegrationBoundaryTest` for thresholds, paired receipts and orchestration.
+
 ## Reproduce the six historical studies
 
 The v0.1.1 release includes `replanforge-evidence-v0.1.1.tar.gz`. It contains historical episode rows, paired outcomes, recorded solver decisions and event traces. The repository contains the source, design files, fitted parameters and expected statistics. From the repository root, download the archive and run the following commands in the activated environment. For an offline machine, transfer the same archive and pass its local path to the restore command.
