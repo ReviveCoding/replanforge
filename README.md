@@ -8,6 +8,12 @@ Across 640 paired synthetic scenarios, adding insertion and exchange for a displ
 
 A separate forward trial on 1,000 standard scenarios compared a capacity-aware policy with the static reference. The 42-second loss difference was +0.42 points (95% interval [−1.17, +1.95]). The registered worker-dispatch trial has 72 planned pairs across three loads. Its checkpoint count at this release is 0/72. The historical effects above come from earlier cohorts.
 
+## Learned recourse weights
+
+The final recourse model estimates the change in schedule loss and the risk of a large loss on high-priority jobs.
+
+[frozen_model.json](https://github.com/ReviveCoding/replanforge/releases/download/weights-recourse-v1/frozen_model.json) · [Inference and evaluation](WEIGHTS.md) · [Release notes and checksums](https://github.com/ReviveCoding/replanforge/releases/tag/weights-recourse-v1)
+
 ## Reproduce the primary comparison
 
 Use Linux or WSL 2 with CPython 3.12.14. From a GitHub account with repository access, clone the project and enter its root. On WSL, keep the checkout in the Linux filesystem to preserve executable bits and fast local file access.
