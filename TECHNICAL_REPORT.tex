@@ -1,0 +1,188 @@
+% Build with pdfLaTeX. All tables and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier,geometry,booktabs,tabularx,xcolor,graphicx,hyperref}
+\geometry{top=1.08in,bottom=1.02in,left=1.04in,right=1.04in,headheight=16pt,headsep=23pt,footskip=34pt}
+\definecolor{Ink}{HTML}{162F46}
+\definecolor{Teal}{HTML}{006E68}
+\definecolor{Mist}{HTML}{EDF5F3}
+\definecolor{Muted}{HTML}{455D6A}
+\hypersetup{pdftitle={Rescheduling the job displaced by an urgent order},pdfauthor={Jinwoo Bae},colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
+\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\mathline}[1]{\par\begingroup
+\setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
+\colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
+\newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize replanforge}}
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{Ink}
+\linespread{1.075}\selectfont
+
+
+\pdfbookmark[0]{Rescheduling the job displaced by an urgent order}{opening}
+
+\kicker{01\quad RESEARCH QUESTION}
+
+{\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Rescheduling the job displaced by an urgent order\par}
+
+{\small\sffamily Jinwoo Bae\quad\textcolor{Muted}{25 December 2026}\par}
+
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}
+
+A priority swap helps the urgent order but leaves another job farther from service. ReplanForge tests whether moving that displaced job to a second machine improves the loss of the whole schedule by the end of a 42-second simulated period.
+
+\sub{Main finding}
+
+An additional move can lower schedule loss while consuming machine or coordination resources omitted from that loss. The matched scenarios allow a break-even calculation for a fixed surcharge on every extra move.
+
+\sub{A proposal can expire}
+
+The three-machine simulator continues to admit orders, process jobs, fail and repair machines while the solver runs. On return, work may already have started or a destination may be down. The simulator checks the live queue, preserves frozen slots and rejects duplications or conflicts. A proposal returned after the horizon earns no credit.
+
+The extended policy can insert the displaced job on another eligible machine or exchange it with movable work there. Relative to the simple swap, it requires lower projected total loss and lower combined loss for weight-one and weight-two jobs. It also protects the weight-four outcomes. This makes the effect of relief distinguishable from moving work after a breakdown.
+
+\medskip
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.4\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.24\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Comparison & \bfseries\color{Teal} Endpoint & \bfseries\color{Teal} Study scope \\
+\midrule
+Priority swap and displaced-job relief & Whole-schedule loss at 42 seconds & Matched replay \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/replanforge/tree/077adb91e45881ca1ba6c29fe9119f1af109b3cf}{\texttt{077adb91e458}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
+\normalsize
+
+\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+\begingroup 
+
+\sub{Matched simulation}
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40364\dimexpr\linewidth-27pt\relax}>{\raggedright\arraybackslash}p{0.12553\dimexpr\linewidth-27pt\relax}>{\raggedright\arraybackslash}p{0.12553\dimexpr\linewidth-27pt\relax}>{\raggedright\arraybackslash}p{0.3453\dimexpr\linewidth-27pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Contrast & \bfseries\color{Teal} Pairs & \bfseries\color{Teal} Loss difference & \bfseries\color{Teal} Interval \\
+\midrule
+Insertion and exchange versus reference & 640 & \ensuremath{-}6.51 & 99.17\% adjusted [\ensuremath{-}10.66, \ensuremath{-}2.42] \\
+Forward capacity policy versus static & 1,000 & +0.42 & 95\% [\ensuremath{-}1.17, 1.95] \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+The first comparison gives equal weight to 320 moderate and 320 heavy scenarios. Mean loss fell from 447.80 to 441.29. Heavy load accounted for 355 of the 366 additional moves. This concentration describes where the policy acted. It cannot determine how much benefit each load contributed without the corresponding losses.
+
+\sub{Numerical check}
+
+\mathline{447.80-441.29=6.51,\qquad 355/366\approx0.970}
+
+Only eleven additional moves fall outside heavy load. The total loss difference averages two equally sized scenario groups. A count of movements cannot determine the sign of either group's mean loss difference.
+
+\endgroup
+
+\chaptertitle{03\quad ANALYSIS}{When an extra move remains worthwhile}
+
+Let $D_i$ denote alternative minus reference loss at the end of scenario $i$. Let $m_i$ be the corresponding net number of extra moves. Consider charging $\lambda$ per additional move after the replay without changing the schedule. Both load groups have equal weight here.
+
+\sub{Proposition}
+
+A common surcharge leaves the mean improvement positive in savings terms if it is below approximately 11.38 loss units per extra move.
+
+\mathline{\overline{D(\lambda)}=-6.51+\lambda\frac{366}{640},\qquad \lambda_0=\frac{6.51(640)}{366}.}
+
+\textbf{Derivation.} Add $\lambda m_i$ to every paired difference and average across the 640 scenarios. The sum of net additional moves is 366. Solving the linear equation for zero gives the stated threshold. This accounting calculation cannot capture new queues that would arise if the solver reacted to the surcharge.
+
+\sub{Sensitivity to assumptions}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.32\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Charge per move & \bfseries\color{Teal} Mean extra cost & \bfseries\color{Teal} Mean loss change \\
+\midrule
+0 & 0 & \ensuremath{-}6.51 \\
+2 & 1.14375 & \ensuremath{-}5.36625 \\
+5 & 2.859375 & \ensuremath{-}3.650625 \\
+10 & 5.71875 & \ensuremath{-}0.79125 \\
+12 & 6.8625 & 0.3525 \\
+15 & 8.578125 & 2.068125 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+The table uses the rounded mean. A positive last column reverses the cost preference. The concentration of extra moves under heavy load suggests calculating a separate threshold for that group once the corresponding losses are available.
+
+\chaptertitle{04\quad VERIFICATION}{Dependence within a group}
+
+\kicker{Audit unit\quad load-matched scenario}
+
+At dispatch and again on solver return, join the job to its machine and frozen status. Separate rejected proposals from applied changes. Recompute end-of-horizon loss including displaced work. Pair by scenario within load and keep the forward-capacity comparison outside this accounting exercise.
+
+\sub{Statistical considerations}
+
+When several observations share the same source, the independent sampling unit can be much larger than a row. For a paired comparison let $S_g$ be the sum of signed differences within group $g$ and $N_g$ the number of eligible rows. The row-weighted target and the equal-group target are
+
+\mathline{\widehat D_r=\frac{\sum_g S_g}{\sum_g N_g},\qquad \widehat D_g=\frac1G\sum_g\frac{S_g}{N_g}.}
+
+The first estimates a change for a typical row. The second gives each source equal influence regardless of its length. When a study specifies one target, the other is a sensitivity analysis. Equal-sized groups make the two estimates coincide.
+
+For a paired cluster bootstrap, sample group identifiers with replacement. Copy all observations of the selected group into both arms with the same multiplicity. Recompute the complete statistic within each draw, including any ratio or class average. A rowwise draw would detach measurements that share circumstances. With only a few independent groups, report individual differences and the result of omitting each group.
+
+\sub{Replay}
+
+Run {\small\texttt{python reference/\allowbreak{}check\_displaced.py}} to validate the 640 paired records, registry and 30,000 bootstrap draws. Keep the prospective capacity trial distinct from the earlier scheduling contrast. The separate worker-dispatch study had zero of 72 pairs completed at this snapshot. All cost units are simulated.
+
+\chaptertitle{05\quad SOURCES}{Evidence and references}
+
+\sub{replanforge}
+
+{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+
+\begingroup\small\raggedright
+
+\entry{R1}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/README.md}{Project documentation}}
+
+\entry{R2}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/reference/check_displaced.py}{reference/\allowbreak{}check\_\allowbreak{}displaced.py}}
+
+\entry{R3}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/reference/displaced_jobs.csv}{reference/\allowbreak{}displaced\_\allowbreak{}jobs.csv}}
+
+\entry{R4}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/docs/historical-studies.md}{docs/\allowbreak{}historical-studies.md}}
+
+\entry{R5}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/reference/expected/report_contrasts.csv}{reference/\allowbreak{}expected/\allowbreak{}report\_\allowbreak{}contrasts.csv}}
+
+\endgroup
+
+\sub{Methods and data}
+
+Scenario optimization [M1] motivates averaging schedule costs. A move chosen for a favorable noisy projection can disappoint after execution [M2]. Pairing scenario outcomes in the bootstrap [M3] retains the common arrival and breakdown conditions.
+
+\begingroup\small\raggedright
+
+\entry{M1}{\href{https://doi.org/10.1137/S1052623499363220}{A. Kleywegt, A. Shapiro and T. Homem-de-Mello (2002). The Sample Average Approximation Method for Stochastic Discrete Optimization. SIAM J. Optim. 10.1137/S1052623499363220}}
+
+\entry{M2}{\href{https://doi.org/10.1287/mnsc.1050.0451}{J. Smith and R. Winkler (2006). The Optimizer's Curse: Skepticism and Postdecision Surprise in Decision Analysis. Management Science. 10.1287/mnsc.1050.0451}}
+
+\entry{M3}{\href{https://doi.org/10.1214/aos/1176344552}{B. Efron (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics. 10.1214/aos/1176344552}}
+
+\endgroup
+
+\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+{\small\sffamily\href{https://github.com/ReviveCoding/replanforge}{ReviveCoding / replanforge}\par}
+
+\end{document}

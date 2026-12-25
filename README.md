@@ -74,4 +74,6 @@ For checkpoint publication, set `G7_RESULTS_ROOT` and `G7_MIRROR_ROOT` to writab
 
 The follow-up designs cover operator movement during repair, interactions with dispatch, candidate expansion and shipment scoring, intervention deferral, skill placement, and chronological field replay. The field analysis requires a separately provided operational ledger. See the [experiment design](design/G7_ReplanForge_Integrated_Experiment_Design_KO.md) and the [registered settings](design/campaign_20261128/campaign.json).
 
-[Technical report](TECHNICAL_REPORT.md)
+## Technical report
+
+[PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)
