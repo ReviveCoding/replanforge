@@ -16,27 +16,33 @@
 \setlength{\tabcolsep}{4.5pt}
 \raggedbottom
 \setlength{\emergencystretch}{3em}
-\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\sub}[1]{\subsection{#1}}
 \newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
-\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+
 \newcommand{\mathline}[1]{\par\begingroup
 \setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
 \colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
 \newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\setcounter{secnumdepth}{1}
+\clubpenalty=7000\widowpenalty=7000\displaywidowpenalty=7000
 \makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.6ex plus -.6ex minus -.1ex}{.7ex}{\raggedright\color{Ink}\LARGE\sffamily\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.6ex plus -.2ex}{.2ex}{\raggedright\color{Teal}\large\sffamily\bfseries}}
 \def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize replanforge}}
 \def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{research}
 \begin{document}
+
+
 \color{Ink}
 \linespread{1.075}\selectfont
 
 
 \pdfbookmark[0]{Rescheduling the job displaced by an urgent order}{opening}
 
-\kicker{01\quad RESEARCH QUESTION}
+\kicker{RESEARCH QUESTION}
 
 {\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Rescheduling the job displaced by an urgent order\par}
 
@@ -46,11 +52,11 @@
 
 A priority swap helps the urgent order but leaves another job farther from service. ReplanForge tests whether moving that displaced job to a second machine improves the loss of the whole schedule by the end of a 42-second simulated period.
 
-\sub{Main finding}
+\textsf{\bfseries\color{Teal}Principal finding.}\enspace
 
 An additional move can lower schedule loss while consuming machine or coordination resources omitted from that loss. The matched scenarios allow a break-even calculation for a fixed surcharge on every extra move.
 
-\sub{A proposal can expire}
+\section{A proposal can expire}
 
 The three-machine simulator continues to admit orders, process jobs, fail and repair machines while the solver runs. On return, work may already have started or a destination may be down. The simulator checks the live queue, preserves frozen slots and rejects duplications or conflicts. A proposal returned after the horizon earns no credit.
 
@@ -67,11 +73,43 @@ Priority swap and displaced-job relief & Whole-schedule loss at 42 seconds & Mat
 \bottomrule
 \end{tabular}\par\endgroup
 
-\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/replanforge/tree/077adb91e45881ca1ba6c29fe9119f1af109b3cf}{\texttt{077adb91e458}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
 
 \normalsize
 
-\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+
+\section{Scheduling under a running clock}
+
+The six historical studies use synthetic manufacturing scenarios. Their source is in the records directory. The release evidence archive contains their episode rows, solver decisions and recorded events. Run the historical check described in the README to reproduce the comparisons below.
+
+The original design joined the event simulator, solver duration, live plan application and operating loss on one clock. Its four planned experiments were fixed scopes (E1), state-dependent scopes (E2), compute-budget allocation (E3) and operating-condition extensions (E4). The pair, displaced-job, learned-policy and prospective capacity studies grew out of the finding that promoting urgent work displaced other orders. The manufacturing simulator was built for this project. Earlier power-grid unit commitment and EV optimization were background research. All numerical results below come from the manufacturing experiments.
+
+A scenario, also called a tape in the code, is one generated order stream plus the machines' life and repair draws. A path is one policy executed against that scenario. A call is one scheduled planning opportunity. A conditional future is one new continuation from a previously observed state. A rework visit belongs to an original order. These distinctions determine the denominators, paired comparisons and bootstrap units.
+
+All arms in a paired comparison receive the same exogenous order and exposure draws. Their utilization can differ, so the same productive-life threshold can be reached at different clock times. Keep the original generator and random draw order to reproduce bit-for-bit tapes.
+
+Both stress regimes start from a heavy tape generated with seed s + 400,000. The focal machine index is s modulo 3.
+
+Bounds are inclusive. In the early experiments, the same integer seed at two loads produces two load-specific scenarios. Stages that reuse archived tapes for development or diagnostic branching are identified explicitly.
+
+Each machine has one active visit, an ordered waiting queue, elapsed service, wear age and a repair state. Active work stays on its machine during a failure. Service already delivered is preserved. When the machine fails, its waiting reservations are invalidated. The recovery process routes each displaced waiting order to the available, eligible machine that would finish it earliest if appended. Ties go to the smaller machine index. If no destination is available, the order enters the holding area and is retried after repair. Newly released orders use the same append rule.
+
+The planner observes current queues, currently operating machines, observed work, standard process times and recently disturbed jobs. Snapshot creation, model construction, the solver, decoding and applicable policy selection take measured wall time. In measured conditions one real second delays the callback by one simulated second. Atomic validation at the return event is timed separately. The common-clock diagnostics synchronize return schedules across arms. E1 also includes a zero-return-delay diagnostic. Keep the timing conditions separate when comparing results.
+
+At each call, the minimal scope freezes every waiting order. The affected scope unlocks currently waiting orders newly placed or mandatorily moved since the last call, plus the immediate neighbor on each side in their current queues. Full scope unlocks all waiting orders on available machines. Active tasks and machine eligibility remain fixed.
+
+Development selected the fixed scope with the smallest equally weighted mean measured loss. A tie within 0.00000001 follows minimal, affected, full order. The adaptive study cloned five preselected calls per development episode, one from each call-index range 0-2, 3-5, 6-8, 9-11 and 12-13. It evaluated all three scopes from identical pre-call states. Branches stop at min(request + 9 s, 42 s). Subsequent calls use affected scope. Labels accumulate new weighted lateness and flow cost from the request to the common end, then add the end-of-window unfinished penalty.
+
+\subsection{Which moves are charged to a scenario?}
+
+Pilot anchors were chosen from the older simple-policy paths using observable family availability, a fixed hash order and at most one state per scenario. For each anchor, independently regenerate 16 futures shared by the candidate actions. Preserve all past orders, queues, active service, accumulated age and elapsed repair time. Draw remaining productive life and repair duration conditional on that observed history. One immediate decision is changed. Subsequent calls use the incumbent and every return is delayed by 75 ms. Hash seeds use the first eight bytes of SHA-256 of slash-joined identifiers, interpreted as an unsigned big-endian integer. The code fixes the exact strings and argument order. Draws 0-7 select the nominee and 8-15 check it. Nominate capacity only when its first-half equally weighted loss change is below both zero and the score policy's result. Otherwise nominate score. The published nominee is capacity.
+
+Sum over all admitted original orders. Unfinished orders accrue actual observed lateness and flow to H as well as the terminal charge. To obtain clearance loss, end elective calls at H, continue the factual queues with mandatory recovery and finish all orders. Use actual completion (shipment in the extended shop), remove the terminal charge and sum the realized weighted lateness and flow. The MILP itself scores queued jobs at the snapshot. A lower predicted objective is an eligibility criterion and does not guarantee lower realized loss.
+
+The unit of inference is a complete scenario, or an anchor state in the conditional pilot. Pair arms on the scenario key before resampling within load. Calls from one scenario share the same downstream trajectory. Percent reductions compare aggregate means. Absolute score levels change with seed cohort, load mixture and physical assumptions. The within-cohort contrast identifies the intervention being tested.
+
+\section{Results for the specified comparison}
 
 \begingroup 
 
@@ -97,7 +135,57 @@ Only eleven additional moves fall outside heavy load. The total loss difference 
 
 \endgroup
 
-\chaptertitle{03\quad ANALYSIS}{When an extra move remains worthwhile}
+
+
+\section{Pairing all 640 scenario outcomes}
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.1\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.1\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.1\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.13\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.14\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.13\dimexpr\linewidth-63pt\relax}>{\raggedright\arraybackslash}p{0.13\dimexpr\linewidth-63pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Load & \bfseries\color{Teal} Pairs & \bfseries\color{Teal} Wins & \bfseries\color{Teal} Ties & \bfseries\color{Teal} Mean & \bfseries\color{Teal} Median & \bfseries\color{Teal} p10 & \bfseries\color{Teal} p90 \\
+\midrule
+heavy & 320 & 177 & 20 & \ensuremath{-}12.66 & \ensuremath{-}4.87 & \ensuremath{-}87.98 & 53.85 \\
+moderate & 320 & 53 & 219 & \ensuremath{-}0.37 & 0 & \ensuremath{-}0.01 & 0 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+The table subtracts simple loss from combined loss for each seed within load. A win is a negative difference. The last two columns use linearly interpolated empirical quantiles. The two equal strata contain 320 pairs each. Their means, approximately \ensuremath{-}12.6622 and \ensuremath{-}0.3656, give a balanced estimate of \ensuremath{-}6.5139. About 97\% of the total signed reduction comes from the heavier regime.
+
+\subsection{Sensitivity to the workload mixture}
+
+For heavy-load proportion $w$ in a target population with these within-regime mean contrasts, the standardized difference is
+
+\mathline{D(w)=w(-12.6622)+(1-w)(-0.3656)=-0.3656-12.2966w.}
+
+Changing heavy-load share by ten percentage points moves the mean contrast by about 1.23 simulated loss units. The formula follows by the law of total expectation. It assumes stable losses within each regime, which would fail if the scheduler shares capacity across simulated runs. It is a sensitivity analysis rather than a confidence interval for a new arrival process.
+
+\subsection{Termination, unfinished orders and the timing budget}
+
+Three machines receive arrivals through second 38 of a 42-second horizon. The first decision is at 1.5 seconds and calls recur every three seconds. There are 14 scheduled call times through 40.5 seconds. A solver cap of 65 ms gives a nominal total of 910 ms if every opportunity is used. Actual effective work also depends on when jobs complete and on whether a returned proposal is still legal. A late plan that relies on a job already started cannot be scored as executed.
+
+\subsection{Subsequent controls and failure analysis}
+
+The new routing decision preserved every base optimization and the simple fallback. With six comparisons adjusted jointly, both insertion-only and combined routing met the two loss objectives. The observed direct difference between combined and insertion-only was -2.27 points [-5.27, +0.74].
+
+Combined reduced clearance loss from 541.96 to 535.07 points. Of 366 extra moves applied, 355 occurred in heavy load. The 42 s total contrast was -12.66 in heavy and -0.37 in moderate. Weight-2 loss fell by 3.62 points. Weight-1 loss changed by +0.30 [-1.02, +1.64]. Among 911 reference fallback opportunities, only insertion qualified in 154, only exchange in 113, both in 130 and neither in 514. When both qualified, the selected representative beat the other in 52 states, tied in 26 and lost in 52. A common-clock full-path analysis also favored combined over simple, -3.84 [-6.40, -1.36]. On the designated 128-scenario subset, the direct comparison against the original fixed affected policy was 502.47 to 485.71 at 42 s (-3.34\%) and 633.45 to 614.11 at clearance (-3.05\%). Stage-specific percentages cannot be added across cohorts.
+
+Both guards increased mean total loss from 407.15 to 410.19. The protected policy took 98 relief actions for 18 severe cases. Its historical-frequency random control took 99 for 16. Its relative worst-5\% harm fell from 90.60 to 52.50, while absolute weight-4 tail loss rose from 616.18 to 626.61. On the independently timed standard subset of 144, learned minus combined total loss was +1.15 [-5.08, +7.48]. The new risk probes improved development AUC from 0.634 to 0.674, but on 572 fresh standard candidates AUC went from 0.581 to 0.572 and Brier score from 0.147 to 0.150. In the 101 severe candidate outcomes, orders arriving after the choice accounted for 57.28 of 69.90 mean extra weight-4 points.
+
+The 48 anchors produced 768 conditional futures and 1,776 state-future-action outcomes. Selection-half differences against static were -0.251 for capacity and -0.186 for score. On held-out futures they were -0.44 [-1.08, 0.00] and -1.15 [-2.71, +0.34]. Capacity changed the incumbent's choice in 4/48 states and score in 12/48. The best action agreed across the two halves in 28/48. Perfect short binary signals for urgent arrival, repair completion or imminent wear changed validation loss by +0.06, -0.06 or -0.13 points. All three 95\% intervals crossed zero. These signals were supplied only in a diagnostic.
+
+In the standard population, score deferral and random deferral changed 42 s total loss by +0.41 [-1.10, +1.91] and +0.94 [-0.76, +2.63], respectively. Clearance was 497.82 static vs 498.45 capacity, +0.63 [-1.47, +2.72]. Weight-1 clearance tardiness changed by -0.022 s/order [-0.052, +0.006]. Weight-4 absolute tail loss changed from 657.09 to 665.24, +8.16 [-5.55, +22.85]. Raw scenario counts were 320 improvements, 349 ties and 331 deteriorations. Counts use one vote per observed scenario. The primary mean gives equal total weight to each load.
+
+Same-state reconstruction found actual changes to the proposed action on 50 of 1,034 eligible capacity-path calls (4.84\%), or 0.36\% of all 14,000 calls. For 582 eligible calls all candidate pressure adjustments were zero. The changes comprised 26 holds and 24 switches in distinct scenarios. By load the changed/offered counts were 1/6, 21/297 and 28/731. In moderate load, 94/100 scenarios had no extra opportunity in either independently timed path, yet those scenarios accounted for 89.4\% of the observed aggregate reduction. The subgroup difference therefore cannot be attributed to the choice rule alone. In the separate matched-frequency comparison (192), capacity averaged 408.58 vs 406.82 for random, difference +1.77 [-2.46, +6.17].
+
+On 96 independent scenarios, the fixed, adaptive and randomized 42 s means were 418.02, 419.24 and 420.70. Adaptive minus fixed was +1.22 [-4.83, +7.55]. Clearance was +4.54 [-3.55, +12.87]. Weight-1 clearance tardiness increased by 0.165 s [0.009, 0.346]. Actual CPU time changed by +8.6 ms [-39.4, +61.9]. Equal time-limit sums allow different actual consumption because a solve may end early.
+
+Increasing staffing improved 42 s loss on all 24 and clearance on 23/24. Clearance fell by 29.84\% on this subset. This was a synthetic capacity change of one operator. Reassigning the same two operators during a repair and measuring real staffing cost are future experiments. In all-constrained standard shop paths, mean external backlog was 575.35 order-seconds, labor wait 66.34 machine-seconds and material wait 7.99 machine-seconds. These quantities can overlap and have different units.
+
+The independent confirmations concern this simulator and its published operating assumptions. The deterministic audit replays the earlier recorded decisions and charged times. A newly executed MILP can hit the same internal limit with a different feasible incumbent. Actual return time can also change which physical events happen before application. Record host, package versions, solver/core count and whether return times were synchronized. The A/A control quantifies this source of variation on the reference host.
+
+The results support keeping affected-scope MILP, adjacent fallback, displaced-job insertion/exchange and the fixed 65 ms budget as the research reference. Among the five individual shop changes on 24 scenarios, raising the operator limit from two to three produced the largest reduction in clearance loss. Both settings keep an operator assigned throughout repair, so the effect of releasing that operator during repair is still unmeasured. The next informative test would keep the same two operators and the same incoming orders while comparing continued assignment with release/reassignment during repair. Field validation needs linked original order release, due, priority, qualified machines, start and finish times, outage and repair events, worker assignments and releases, materials, queued work, rework, packing and final shipments. Actual move costs and acceptable class-specific harm limits are needed for an operational adoption decision.
+
+\section{When an extra move remains worthwhile}
 
 Let $D_i$ denote alternative minus reference loss at the end of scenario $i$. Let $m_i$ be the corresponding net number of extra moves. Consider charging $\lambda$ per additional move after the replay without changing the schedule. Both load groups have equal weight here.
 
@@ -127,33 +215,27 @@ A common surcharge leaves the mean improvement positive in savings terms if it i
 
 The table uses the rounded mean. A positive last column reverses the cost preference. The concentration of extra moves under heavy load suggests calculating a separate threshold for that group once the corresponding losses are available.
 
-\chaptertitle{04\quad VERIFICATION}{Dependence within a group}
+
+
+\section{Reproducing the comparison}
 
 \kicker{Audit unit\quad load-matched scenario}
 
 At dispatch and again on solver return, join the job to its machine and frozen status. Separate rejected proposals from applied changes. Recompute end-of-horizon loss including displaced work. Pair by scenario within load and keep the forward-capacity comparison outside this accounting exercise.
 
-\sub{Statistical considerations}
-
-When several observations share the same source, the independent sampling unit can be much larger than a row. For a paired comparison let $S_g$ be the sum of signed differences within group $g$ and $N_g$ the number of eligible rows. The row-weighted target and the equal-group target are
-
-\mathline{\widehat D_r=\frac{\sum_g S_g}{\sum_g N_g},\qquad \widehat D_g=\frac1G\sum_g\frac{S_g}{N_g}.}
-
-The first estimates a change for a typical row. The second gives each source equal influence regardless of its length. When a study specifies one target, the other is a sensitivity analysis. Equal-sized groups make the two estimates coincide.
-
-For a paired cluster bootstrap, sample group identifiers with replacement. Copy all observations of the selected group into both arms with the same multiplicity. Recompute the complete statistic within each draw, including any ratio or class average. A rowwise draw would detach measurements that share circumstances. With only a few independent groups, report individual differences and the result of omitting each group.
-
 \sub{Replay}
 
 Run {\small\texttt{python reference/\allowbreak{}check\_displaced.py}} to validate the 640 paired records, registry and 30,000 bootstrap draws. Keep the prospective capacity trial distinct from the earlier scheduling contrast. The separate worker-dispatch study had zero of 72 pairs completed at this snapshot. All cost units are simulated.
 
-\chaptertitle{05\quad SOURCES}{Evidence and references}
 
-\sub{replanforge}
 
-{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+\section{Study records and references}
+
+\subsection{Source files at the evidence revision}
 
 \begingroup\small\raggedright
+
+
 
 \entry{R1}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/README.md}{Project documentation}}
 
@@ -165,13 +247,25 @@ Run {\small\texttt{python reference/\allowbreak{}check\_displaced.py}} to valida
 
 \entry{R5}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/reference/expected/report_contrasts.csv}{reference/\allowbreak{}expected/\allowbreak{}report\_\allowbreak{}contrasts.csv}}
 
+
+
+\entry{E1}{\href{https://github.com/ReviveCoding/replanforge/blob/077adb91e45881ca1ba6c29fe9119f1af109b3cf/records/adaptive/protocol.json}{records/\allowbreak{}adaptive/\allowbreak{}protocol.json}}
+
 \endgroup
 
-\sub{Methods and data}
+\subsection{Methods and data}
+
+
 
 Scenario optimization [M1] motivates averaging schedule costs. A move chosen for a favorable noisy projection can disappoint after execution [M2]. Pairing scenario outcomes in the bootstrap [M3] retains the common arrival and breakdown conditions.
 
+
+
+\textsf{\color{Teal}[S1]} Arrival rates enter through the backlog already waiting at a decision. The machine and eligibility constraints are specific to the scheduling simulator.
+
 \begingroup\small\raggedright
+
+
 
 \entry{M1}{\href{https://doi.org/10.1137/S1052623499363220}{A. Kleywegt, A. Shapiro and T. Homem-de-Mello (2002). The Sample Average Approximation Method for Stochastic Discrete Optimization. SIAM J. Optim. 10.1137/S1052623499363220}}
 
@@ -179,9 +273,15 @@ Scenario optimization [M1] motivates averaging schedule costs. A move chosen for
 
 \entry{M3}{\href{https://doi.org/10.1214/aos/1176344552}{B. Efron (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics. 10.1214/aos/1176344552}}
 
+
+
+\entry{S1}{\href{https://doi.org/10.1287/msom.5.2.79.16071}{Noah Gans, Ger Koole and Avishai Mandelbaum (2003). Telephone call centers. Tutorial, review, and research prospects. Manufacturing \& Service Operations Management 5, 79-141.}}
+
 \endgroup
 
-\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+\medskip\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+
 
 {\small\sffamily\href{https://github.com/ReviveCoding/replanforge}{ReviveCoding / replanforge}\par}
 
